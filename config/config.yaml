@@ -11,8 +11,8 @@ models:
 
   embeddings:
     provider: "nvidia"
-    model: "nvidia/nv-embedqa-e5-v5"
-    dimensions: 1024
+    model: "nvidia/nemotron-3-embed-1b"
+    dimensions: 2048
 
   reranker:
     provider: "nvidia"

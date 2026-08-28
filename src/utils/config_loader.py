@@ -1,0 +1,25 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+@lru_cache(maxsize=1)
+def load_config(
+    config_path: str | Path = "config/config.yaml",
+) -> dict[str, Any]:
+    path = Path(config_path)
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Configuration file not found: {path}"
+        )
+
+    with path.open("r", encoding="utf-8") as file:
+        config = yaml.safe_load(file)
+
+    if not config:
+        raise ValueError("Configuration file is empty")
+
+    return config
