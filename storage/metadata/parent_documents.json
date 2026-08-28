@@ -1,0 +1,240 @@
+{
+  "parent_880e66ee6bc316c9": {
+    "page_content": "International Journal of Computer Applications (0975 – 8887) \nVolume 165 – No.9, May 2017 \n29 \nStudy of Twitter Sentiment Analysis using Machine \nLearning Algorithms on Python \nBhumika Gupta, PhD \nAssistant Professor, C.S.E.D  \nG.B.P.E.C, Pauri, Uttarakhand, India  \nMonika Negi, Kanika Vishwakarma, Goldi \nRawat, Priyanka Badhani \nB.Tech, C.S.E.D  \nG.B.P.E.C Uttarakhand, India\n \nABSTRACT \nTwitter is a platform widely used by people to express their \nopinions and display sentiments on different occasions. \nSentiment analysis is an approach to analyze data and retrieve \nsentiment that it embodies. Twitter sentiment analysis is an \napplication of sentiment analysis on data from Twitter \n(tweets), in order to extract sentiments conveyed by the user. \nIn the past decades, the research in this field has consistently \ngrown. The reason behind this is the challenging format of the \ntweets which makes the processing difficult. The tweet format \nis very small which generates a whole new dimension of \nproblems like use of slang, abbreviations etc. In this paper, we \naim to review some papers regarding research in sentiment \nanalysis on Twitter, describing the methodologies adopted and \nmodels applied, along with describing a generalized Python \nbased approach.   \nKeywords \nSentiment analysis, Machine Learning, Natural Language \nProcessing, Python. \n1. INTRODUCTION \nTwitter has emerged as a major micro -blogging website, \nhaving over 100 million users generating over 500 million \ntweets every day. With such large audience, Twitter has \nconsistently attracted users to convey their opinions a nd \nperspective about any issue, brand, company or any other \ntopic of interest. Due to this reason, Twitter is used as an \ninformative source by many organizations, institutions and \ncompanies. \nOn Twitter, users are allowed to share their opinions in the \nform of tweets, using only 140 characters. This leads to \npeople compacting their statements by using slang,",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 0,
+      "page_number": 1,
+      "page_label": "1",
+      "total_pages": 6,
+      "parent_id": "parent_880e66ee6bc316c9",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_c832c006610089e0": {
+    "page_content": "companies. \nOn Twitter, users are allowed to share their opinions in the \nform of tweets, using only 140 characters. This leads to \npeople compacting their statements by using slang, \nabbreviations, emoticons, short forms etc. Along with this, \npeople convey their opinions by using sarcasm and polysemy.  \nHence it is justified to term t he Twitter language as \nunstructured. \nIn order to extract sentiment from tweets, sentiment analysis \nis used. The results from this can be used in many areas like \nanalyzing and monitoring changes of sentiment with an event, \nsentiments regarding a particular brand or release of a \nparticular product, analyzing public view of government \npolicies etc. \nA lot of research has been done on Twitter data in order to \nclassify the tweets and analyze the results. In this paper we \naim to review of some researches in this domain and study \nhow to perform sentiment analysis on Twitter data using \nPython. The scope of this paper is limited to that of the \nmachine learning models and we show the comparison of \nefficiencies of these models with one another.  \n2. ABOUT SENTIMENT ANALYSIS \nSentiment analysis is a process of deriving sentiment of a \nparticular statement or sentence. It’s a classification technique \nwhich derives opinion from the tweets and formulates a \nsentiment and on the basis of which, sentiment classification \nis performed.  \nSentiments are subjective to the topic of interest. We are \nrequired to formulate that what kind of features will decide for \nthe sentiment it embodies. \nIn the programming model, sentiment we refer to, is class of \nentities that the person performing sentiment analysis wants to \nfind in the tweets. The dimension of the sentiment class is \ncrucial factor in deciding the efficiency of the model. \nFor example, we can have two -class tweet sentiment \nclassification (positive and negative) or three class tweet \nsentiment classification (positive, negative and neutral).",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 0,
+      "page_number": 1,
+      "page_label": "1",
+      "total_pages": 6,
+      "parent_id": "parent_c832c006610089e0",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_0232b9d67004c307": {
+    "page_content": "For example, we can have two -class tweet sentiment \nclassification (positive and negative) or three class tweet \nsentiment classification (positive, negative and neutral). \nSentiment analysis approaches can be broadly categorized in \ntwo classes – lexicon based and machine learning based. \nLexicon based approach is unsupervised as it proposes to \nperform analysis using lexicons and a scoring method to \nevaluate opinions. Whereas machine learning approach \ninvolves use of feature extraction and training the model using \nfeature set and some dataset. \nThe basic steps for performing sentiment analysis includes \ndata collection, pre-processing of data, feature extraction, \nselecting baseline features , sentiment detection  and \nperforming classification either using simple computation or \nelse machine learning approaches. \n2.1 Twitter Sentiment Analysis \nThe aim while performing sentiment analysis on tweets is \nbasically to classify the tweets in different sentiment classes \naccurately. In this field of research, various approaches have \nevolved, which propose methods to train a model and then test \nit to check its efficiency. \nPerforming sentiment analysis is challenging on Twitter data, \nas we mentioned earlier. Here we define the reasons for this: \n Limited tweet size: with just 140 characters in \nhand, compact statements are generated, which \nresults sparse set of features. \n Use of slang: these words are different from \nEnglish words and it can make an approach \noutdated because of the evolutionary use of slangs. \n Twitter features: it allows the use of hashtags, user \nreference and URLs. These require different \nprocessing than other words. \n User variety: the users express their opinions in a \nvariety of ways, some using different language in \nbetween, while others using repeated words or \nsymbols to convey an emotion.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 0,
+      "page_number": 1,
+      "page_label": "1",
+      "total_pages": 6,
+      "parent_id": "parent_0232b9d67004c307",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_6416cb7938a99bf1": {
+    "page_content": "International Journal of Computer Applications (0975 – 8887) \nVolume 165 – No.9, May 2017 \n30 \nAll these problems are required to be faced in the pre -\nprocessing section. \nApart from these, we face problems in feature extraction with \nless features in hand and reducing the dimensionality of \nfeatures. \n3. METHODOLOGY \nIn order to perform sentiment analysis, we are required to \ncollect data from the desired source (here Twitter). This data \nundergoes various steps of pre-processing which makes it \nmore machine sensible than its previous form. \n \nFig. 1 – General Methodology for sentiment analysis \n3.1 Tweet Collection \nTweet collection involves gathering relevant tweets about the \nparticular area of interest. The tweets are collected using \nTwitter’s streaming API [1], [3], or any other mining tool (for \nexample WEKA [2]), for the desired time period of analysis. \nThe format of the retrieved text is converted as per \nconvenience (for example JSON in case of [3], [5]).  \nThe dataset collected is imperative for the efficiency of the \nmodel. The division of dataset into training and testing sets is \nalso a deciding factor for the efficiency of the model. The \ntraining set is the main aspect upon which the results depends. \n3.2 Pre-processing of tweets \nThe preprocessing of the data is a very important step as it \ndecides the efficiency of the other steps down in line.  It \ninvolves syntactical correction of the tweets as desired. The \nsteps involved should aim for making the data more machine \nreadable in order to reduce ambiguity in feature extraction. \nBelow are a few steps used for pre-processing of tweets -  \n Removal of re-tweets. \n Converting upper case to lower case: In case we are \nusing case sensitive analysis, we might take two \noccurrence of same words as different due to their \nsentence case. It important for an effective analysis not \nto provide such misgivings to the model. \n Stop word removal: Stop words that don’t affect the",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 6,
+      "parent_id": "parent_6416cb7938a99bf1",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_c4ca1a52e3441157": {
+    "page_content": "sentence case. It important for an effective analysis not \nto provide such misgivings to the model. \n Stop word removal: Stop words that don’t affect the \nmeaning of the tweet are removed (for example and, \nor, still etc.). [3] uses WEKA machine learning \npackage for this purpose, which checks each word \nfrom the text against a dictionary ([3], [5]). \n Twitter feature removal: User names and URLs are \nnot important from the perspective of future \nprocessing, hence their presence is futile. All \nusernames and URLs are converted to generic tags [3] \nor removed [5]. \n Stemming: Replacing words with their roots, reducing \ndifferent types of words with similar meanings [3]. \nThis helps in reducing the dimensionality of the feature \nset. \n Special character and digit removal: Digits and \nspecial characters don’t convey any sentiment. \nSometimes they are mixed with words, hence their \nremoval can help in associating two words that were \notherwise considered different. \n Creating a dictionary to remove unwanted words \nand punctuation marks from the text [5]. \n Expansion of slangs and abbreviations [5]. \n Spelling correction [5]. \n Generating a dictionary for words  that are \nimportant [7] or for emoticons [2]. \n Part of speech (POS) tagging: It assigns tag to each \nword in text and classifies a word to a specific \ncategory like noun, verb, adjective etc. POS taggers \nare efficient for explicit feature extraction. \n3.3 Feature Extraction \nA feature is a piece of information that can be used as a \ncharacteristic which can assist in solving a problem (like \nprediction [11]). The quality and quantity of features is very \nimportant as they are important for the results generated by \nthe selected model.  \nSelection of useful words from tweets is feature extraction. \n Unigram features – one word is considered at a \ntime and decided whether it is capable of being a \nfeature. \n N-gram features – more than one word is \nconsidered at a time.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 6,
+      "parent_id": "parent_c4ca1a52e3441157",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_bd43f9e7119b5d9a": {
+    "page_content": " Unigram features – one word is considered at a \ntime and decided whether it is capable of being a \nfeature. \n N-gram features – more than one word is \nconsidered at a time. \n External lexicon – use of list of words with \npredefined positive or negative sentiment. \nFrequency analysis is a method to collect features with \nhighest frequencies used in [1]. Further, they removed some \nof them due to the presence of words with similar sentiment \n(for example happy, joy, ecstatic etc.) and created a group of \nthese words. Along with this affinity analysis is performed, \nwhich focuses on higher order n -grams in tweet feature \nrepresentation.  \nBarnaghi et al [3], use unigrams and bigrams and apply Term \nFrequency Inverse Document Frequency (TF-IDF) to find the \nweight of a particular feature in a text and hence filter the \nfeatures having the maximum weight. The TF-IDF is a very \nefficient approach and is widely used in text classification and \ndata mining. \nBouazizi et al [4], propose an approach were they don’t just \nrely on vocabulary used but also the expressions and sentence \nstructure used in different conditions. They classified features \ninto four classes: sentiment based features, punctuation and \nsyntax based features, unigram based features and pattern \nbased features. \nThe work of [5] is a bit different as they don’t focus on a \nparticular topic or event but propose to find trending topics in \na region. The features extracted are divided in two categories: \nCommon Features and Tweet Specific Features. The former is \ncombination of common sentiment words while the later \nincludes @-network features, user sentiment features and \nemoticons. Based on the post time of each user, feature vector \nis built.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 6,
+      "parent_id": "parent_bd43f9e7119b5d9a",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_90957527ca597b81": {
+    "page_content": "International Journal of Computer Applications (0975 – 8887) \nVolume 165 – No.9, May 2017 \n31 \n3.4 Sentiment classifiers \n Bayesian logistic regression: selects features and \nprovides optimization for performing text \ncategorization. It uses a Laplace prior to avoid over-\nfitting and produces sparse predictive models for \ntext data. The Logistic Regression estimation        \nhas the parametric form: \n \n        \n                        \n \n   \nWhere     a normalization function, λ is is a vector \nof weight parameters for feature set and       is a \nbinary function that takes as input a feature and a \nclass label. It is triggered when a certain feature \nexists and the sentiment is hypothesized in a certain \nway [3]. \n \n Naïve Bayes: It is a probabilistic classifier with \nstrong conditional independence assumption that is \noptimal for classifying classes with highly \ndependent features. Adherence to the sentiment \nclasses is calculated using the Bayes theorem. \n             \n          \nX is a feature vector defined as X = {  ,   ….  } \nand    is a class label. \nNaïve Bayes is a very simple classifier with \nacceptable results but not as good as other \nclassifiers. \n Support Vector Machine Algorithm: Support \nvector machines are supervised models with \nassociated learning algorithms that analyze data \nused for classification and regression analysis [6], \n[9]. It makes use of the concept of decision planes \nthat define decision boundaries. \n               \nX is feature vector, ‘w’ is weights of vector and ‘b’ \nis bias vector.     is the non-linear mapping from \ninput space to high dimensional feature space.  \nSVMs can be used for pattern recognition [2]. \n Artificial Neural Network: the ANN model used \nfor supervised learning is the Multi -Layer \nPerceptron, which is a feed forward model that \nmaps data onto a set of pertinent outputs. Training \ndata given to input layer is processed by hidden \nintermediate layers and the data goes to the output",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 2,
+      "page_number": 3,
+      "page_label": "3",
+      "total_pages": 6,
+      "parent_id": "parent_90957527ca597b81",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_789d2e96b47647bb": {
+    "page_content": "maps data onto a set of pertinent outputs. Training \ndata given to input layer is processed by hidden \nintermediate layers and the data goes to the output \nlayers. The number of hid den layers is very \nimportant metric for the performance of the model. \nThere are two steps of working of MLP NN- feed \nforward propagation, involving learning features \nfrom feed forward propagation algorithm and back \npropagation, for cost function [5], [10].  \nZimbra et al [1] propose an approach to use \nDynamic Architecture for Artificial Neural Network \n(DAN2) which is a machine learned model with \nsufficient sensitivity to mild expression in tweets. \nThey target to analyze brand related sentiments \nwhere occurrences of mild sentences are frequent. \nDAN2 is different than the simple neural networks \nas the number of hidden layers is not fixed before \nusing the model. As the input is given, accumulation \nof knowledge and learning takes place at each level \nand forwarded to the next level. The hidden layers \nare dynamically generated until a desired level of \nperformance is achieved. \n \n Case Base Reasoning: In this technique, problems \nthat were successfully solved in the past are \naccessed and their solutions are retrieved and used \nfurther [10]. It doesn’t require an explicit domain \nmodel, making elicitation a task of gathering case \nhistories and CBR system can acquire new \nknowledge as cases. This makes maintenance of \nlarge columns of information easier. \n \n Maximum Entropy Classifier: This classifier \ntakes no assumptions regarding the relations \nbetween features; it always tries to maximize \nentropy of a system by computing its conditional \ndistribution of its class labels [9]. \n \n                           \n \n \n’X’ is the feature vector and ’y’ is the class label. \nZ(X) is the normalization factor and    is the weight \ncoefficient         which is the feature function \nwhich is defined as",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 2,
+      "page_number": 3,
+      "page_label": "3",
+      "total_pages": 6,
+      "parent_id": "parent_789d2e96b47647bb",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_82ea7b4cd011ec34": {
+    "page_content": "Z(X) is the normalization factor and    is the weight \ncoefficient         which is the feature function \nwhich is defined as  \n                          \n                                    \n  \n Ensemble classifier: This classifier try to make use \nof features of all the base classifiers to do the best \nclassification. Base classifier used by [9] were \nNaïve Bayes, SVM and Maximum Entropy. The \nclassifier classifies based on the output of majority \nof classifiers (voting rule). \n4. TWITTER SENTIMENT ANALYSIS \n      WITH PYTHON \n4.1 Python \nPython is a high level, interpreted programming language, \ncreated by Guido van Rossum. The language is very popular \nfor its code readability and compact line of codes. It uses white \nspace inundation to delimit blocks. \nPython provides a large standard library which can be used for \nvarious applications for example natural language processing, \nmachine learning, data analysis etc. \nIt is favored for complex projects, because of its simplicity, \ndiverse range of features and its dynamic nature. \n4.2 Natural Language Processing (NLTK) \nNatural Language toolkit (NLTK) is a library in python, \nwhich provides the base for text processing and classification. \nOperations such as tokeni zation, tagging, filtering, text \nmanipulation can be performed with the use of NLTK.  \nThe NLTK library also embodies various trainable classifiers \n(example – Naïve Bayes Classifier). \nNLTK library is used for creating a bag -of words model, \nwhich is a type of unigram model for text. In this model, the \nnumber of occurrences of each word is counted. The data \nacquired can be used for training classifier models. The \nsentiment of the entire tweets is computed by assigning \nsubjectivity score to each word using a sentiment lexicon.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 2,
+      "page_number": 3,
+      "page_label": "3",
+      "total_pages": 6,
+      "parent_id": "parent_82ea7b4cd011ec34",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_6ab59371b577e466": {
+    "page_content": "International Journal of Computer Applications (0975 – 8887) \nVolume 165 – No.9, May 2017 \n32 \n4.3 SCIKIT-LEARN \nThe Scikit-learn project started as scikits.learn, a Google \nSummer Code project by David Cournapeau. It is a powerful \nlibrary that provides many machine learning classification \nalgorithms, efficient tools for data mining and data analysis. \nBelow are various functions that can be performed using this \nlibrary: \n Classification: Identifying the category to which a \nparticular object belongs. \n Regression: Predicting a continuous -valued \nattribute associated with an object. \n Clustering: Automatic grouping of similar objects \ninto sets. \n Dimension Reduction: Reducing the number of \nrandom variables under consideration. \n Model selection: Comparing, validating and \nchoosing parameters and models. \n Preprocessing: Feature extraction and \nnormalization in order to transform input data for \nuse with machine learning algorithm. \nIn order to work with scikit-learn, we are required to install \nNumPy on the system. \n4.4 NumPy \nNumPy is the fundamental package for scientific computing \nwith Python. It provides a high-performance multidimensional \narray object, and tools for working with these arrays. It \ncontains among other things: \n A powerful N-dimensional array object \n Sophisticated (broadcasting) functions \n Tools for integrating C/C++ and Fortran code \n Useful linear algebra, Fourier transform, and \nrandom number capabilities. \n4.5 Setting Up Environment for Sentiment \n       Analysis Using Python \nThe following components are required to be downloaded and \ninstalled properly. \n Download and install Python 2.6 or above in a \ndesired location. \n Download and install NumPy. \n Download and install NLTK library. \n Download and install Scikit-learn library. \n4.6 Data Collection \nWe have two options to collect data for sentiment analysis. \nFirst is to use Tweepy - client for Twitter Application \nProgramming Interface (API).",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 3,
+      "page_number": 4,
+      "page_label": "4",
+      "total_pages": 6,
+      "parent_id": "parent_6ab59371b577e466",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_e6e361e9b5b5b97b": {
+    "page_content": "4.6 Data Collection \nWe have two options to collect data for sentiment analysis. \nFirst is to use Tweepy - client for Twitter Application \nProgramming Interface (API). \nIt can be installed using pip command: pip install tweepy \nTo fetch tweets from the Twitter API one needs to register an \nApp through their Twitter account. After that the following \nsteps are performed: \n Open https://apps.twitter.com/ and click button –\n‘Create New App’. \n Fill the details asked. \n When the App is created, the page will be \nautomatically loaded. \n Open the ‘Keys and Access Tokens’ tab. \n Copy ‘Consumer Key’, ‘Consumer Secret’, ‘Access \ntoken’ and ‘Access Token Secret’. \nThe keys copied are then inserted into the code, which helps \nin dynamic collection of tweets every time we run it. \nThe other option is to gather data non-dynamically using the \nexisting data provided by websites (like kaggle.com) and save \nthe data into whatever format we require (for example JSON, \ncsv etc.). \nThe former method is slow in nature as it performs tweet \ncollection every time we start the program. The latter \napproach may not provide us with the quality of tweets we \nrequire. \nTo solve this we can put the code for tweet collection in \ndifferent module in a way that it doesn’t operate every time \nwe run the project. \n4.7 Pre-processing in Python \nThe pre-processing in Python is easy to  perform due to \nfunctions provided by the standard library. Some of the steps \nare given below: \n Converting all upper case letters to lower case. \n Removing URLs: Filtering of URLs can be done \nwith the help of regular expression \n(http|https|ftp)://[a-zA-Z0-9\\\\./]+. \n Removing Handles (User Reference): Handles can \nbe removed using regular expression - @(\\w+) . \n Removing hashtags: Hashtags can be removed \nusing regular expression - #(\\w+). \n Removing emoticons: We can use emoticon \ndictionary to filter out the emoticons or to save the \noccurrence of them in a different file.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 3,
+      "page_number": 4,
+      "page_label": "4",
+      "total_pages": 6,
+      "parent_id": "parent_e6e361e9b5b5b97b",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_56bc131d6b2ab4ec": {
+    "page_content": "using regular expression - #(\\w+). \n Removing emoticons: We can use emoticon \ndictionary to filter out the emoticons or to save the \noccurrence of them in a different file. \n Removing repeated characters. \n4.8 Feature Extraction \nVarious methodologies for extracting features are available in \nthe present day. Term frequency-Inverse Document frequency \nis an efficient approach. TF-IDF is a numerical statistic that \nreflects the value of a word for the whole document (here, \ntweet). \nScikit-learn provides vectorizers that translate input \ndocuments into vectors of features. We can use library \nfunction TfidfVectorizer(), using which we ca n provide \nparameters for the kind of features we want to keep by \nmentioning the minimum frequency of acceptable features. \n4.9 TRAINING A MODEL \nThe scikit-library provides various machine learning models \nwhose implementation in code is very easy. For example one \ncan easily create an instance of Support Vector Machine in \none line –  \nclassifier_poly=svm.SVC() \nIn order to make use of machine learning models, one is \nrequired to remember to install NumPy properly and import \nfrom scikit-learn the desired model. \nAfter training the model we, use the same instance to test the \nmodel and save the results obtained.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 3,
+      "page_number": 4,
+      "page_label": "4",
+      "total_pages": 6,
+      "parent_id": "parent_56bc131d6b2ab4ec",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_0cc08d2d387f4bc0": {
+    "page_content": "International Journal of Computer Applications (0975 – 8887) \nVolume 165 – No.9, May 2017 \n33 \n5. EXPERIMENTATION FOR MODEL         \n      VALIDATION \nAfter the pre-processing and feature extraction steps are \nperformed, we work towards training and validating the \nmodel’s performance. The collected dataset is divided in two– \ntraining set and testing set. The training set is used to train the \nclassifier (machine learned model) while the testing set is the \none on which the experimentation is performed. The ratio of \ntraining and testing dataset can vary as per to applications. [1] \ndivides the dataset as 70% training and rest testing, whereas \n[3] which uses cross validation on the dataset by splitting it \ninto 10 sections. This method selects 90% for training set and \n10 for testing. \n[4] divided the set as training set containing 21000 tweets \nwhile testing set 1400 tweets (approx. 93% and 7%) while [5] \nused 75% data for training set and [9] used approx. 83% for \ntraining. \nAs the classification work in [6] is topic based and adaptive in \nnature hence excessive manual labeling is avoided which \nreduces the size of training set. \nThe model which is chosen for experimentation is trained \nusing the training set of data. Then this same trained model is \nused to classify new data, by  which we can check its \naccuracy. \nAs the classification work in [6] is topic based and adaptive in \nnature hence excessive manual labeling is avoided which \nreduces the size of training set. \nThe proposed work of [3] is a bit different as they correlate \nthe event and sentiment by using timestamp. Using this \nmethod for a particular event, it’s possible to divide it into \nsub-events and further deepen the study of user sentiments. \nThis approach is complex but yield very detail results when \nwe chose a large event and desire to see fluctuations in user \nsentiments with time. \nThe number of classes to be chosen for classification is up to",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 4,
+      "page_number": 5,
+      "page_label": "5",
+      "total_pages": 6,
+      "parent_id": "parent_0cc08d2d387f4bc0",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_cb431681f6b9f3a0": {
+    "page_content": "we chose a large event and desire to see fluctuations in user \nsentiments with time. \nThe number of classes to be chosen for classification is up to \nthe user. One can perform binary, ternary or multi -class \nclassification based on the type of application we are aiming \nfor. But it has been observed that as the number of classes \nincreases the performance of classifiers decreases [1], [3]. \n \nFig. 2: Accuracy on the basis of number of classes used for \nclassification of sentiments \n \nTable 1: Average accuracies of different models \nS. \nno. \nClassifier  Accuracy  \n1. DAN2 86.06% \n2. SVM  85.0% \n3. Bayesian Logistic Regression  74.84% \n4. Naïve Bayes 66.24% \n5. Random Forest Classifier  87.5% \n6. Neural Network 89.93% \n7. Maximum Entropy 90.0% \n8. Ensemble classifier 90.0% \n5.1 Applications \n Commerce: Companies can make use of this \nresearch for gathering public opinion related to their \nbrand and products. From the company’s \nperspective the survey of target audience is \nimperative for making out the ratings of their \nproducts. Hence Twitter can s erve as a good \nplatform for data collection and analysis to \ndetermine customer satisfaction. \n Politics: Majority of tweets on Twitter are related to \npolitics. Due to Twitter’s widespread use, many \npoliticians are also aiming to connect to people \nthrough it. People post their support or disagreement \ntowards government policies, actions, elections, \ndebates etc. Hence analyzing data from it can help is \nin determining public view. \n Sports Events: Sports involve many events, \nchampionships, gatherings and some controversies \ntoo. Many people are enthusiastic sports followers \nand follow their favorite players present on Twitter. \nThese people frequently tweet about different sports \nrelated events. We can use the data to gather public \nview of a player’s action, team’s performance, \nofficial decisions etc. \n6. CONCLUSION \nTwitter sentiment analysis comes under the category of text",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 4,
+      "page_number": 5,
+      "page_label": "5",
+      "total_pages": 6,
+      "parent_id": "parent_cb431681f6b9f3a0",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_69b881c91cc5ce5a": {
+    "page_content": "view of a player’s action, team’s performance, \nofficial decisions etc. \n6. CONCLUSION \nTwitter sentiment analysis comes under the category of text \nand opinion mining. It focuses on analyzing the sentiments of \nthe tweets and feeding the data to a machine learning model in \norder to train it and then check its accuracy, so that we can use \nthis model for future use according to the results. It comprises \nof steps like data collection, text pre-processing, sentiment \ndetection, sentiment classification, training and testing the \nmodel. This research topic has evolved during the last decade \nwith models reaching the efficiency of almost 85%-90%. But \nit still lacks the dimension of diversity in the data. Along with \nthis it has a lot of application issues with the slang used and \nthe short forms of words. Many analyzers don’t perform well \nwhen the number of classes are increased. Also it’s still not \ntested that how accurate the model will be for topics other \nthan the one in consideration. Hence sentiment analysis has a \nvery bright scope of development in future.",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 4,
+      "page_number": 5,
+      "page_label": "5",
+      "total_pages": 6,
+      "parent_id": "parent_69b881c91cc5ce5a",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_7b7970daa2ef2e97": {
+    "page_content": "International Journal of Computer Applications (0975 – 8887) \nVolume 165 – No.9, May 2017 \n34 \n7. REFERENCES \n[1] David Zimbra, M. Ghiassi and Sean Lee, “Brand-Related \nTwitter Sentiment Analysis using Feature Engineering \nand the Dynamic Architecture for Artificial Neural \nNetworks”, IEEE 1530-1605, 2016. \n[2] Varsha Sahayak, Vijaya Shete and Apashabi Pathan, \n“Sentiment Analysis on Twitter Data”, (IJIRAE) ISSN: \n2349-2163, January 2015. \n[3] Peiman Barnaghi, John G. Breslin and Parsa Ghaffari, \n“Opinion Mining and Sentiment Polarity on Twitter and \nCorrelation between Events and Sentiment”, 2016 IEEE \nSecond International Conference on Big Data Computing \nService and Applications. \n[4] Mondher Bouazizi and Tomoaki Ohtsuki, “Sentiment \nAnalysis: from Binary to Multi-Class Classification”, \nIEEE ICC 2016 SAC Social Networking, ISBN 978-1-\n4799-6664-6. \n[5]  Nehal Mamgain, Ekta Mehta, Ankush Mittal and Gaurav \nBhatt, “Sentiment Analysis of Top Colleges in India \nUsing Twitter Data”, (IEEE) ISBN -978-1-5090-0082-1, \n2016. \n[6] Halima Banu S and S Chitrakala , “Trending Topic \nAnalysis Using Novel Sub Topic Detection Model”, \n(IEEE) ISBN- 978-1-4673-9745-2, 2016. \n[7] Shi Yuan, Junjie  Wu, Lihong Wang and Qing Wang, “A  \nHybrid  Method  for  Multi-class  Sentiment  Analysis of \nMicro-blogs”, ISBN- 978-1-5090-2842-9, 2016. \n[8] Apoorv Agarwal, Boyi Xie, Ilia Vovsha, Owen Rambow \nand Rebecca Passonneau, “Sentiment Analysis of Twitter \nData” Proceedings of the Workshop on Language in \nSocial Media (LSM 2011), 2011. \n[9] Neethu M S and Rajasree R, “Sentiment Analysis in \nTwitter using Machine Learning Techniques”, IEEE – \n31661, 4th ICCCNT 2013. \n[10] Aliza Sarlan, Chayanit Nadam and Shuib Basri, “Twitter \nSentiment Analysis”, 2014 International Conference on \nInformation Technology and Multimedia (ICIMU),  \nPutrajaya, Malaysia November 18 – 20, 2014. \n[11] Feature engineering, Wikipedia 2017, \nhttps://en.wikipedia.org/wiki/Feature_engineering",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 5,
+      "page_number": 6,
+      "page_label": "6",
+      "total_pages": 6,
+      "parent_id": "parent_7b7970daa2ef2e97",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_1477727c6f2452c3": {
+    "page_content": "Information Technology and Multimedia (ICIMU),  \nPutrajaya, Malaysia November 18 – 20, 2014. \n[11] Feature engineering, Wikipedia 2017, \nhttps://en.wikipedia.org/wiki/Feature_engineering \n \nIJCATM : www.ijcaonline.org",
+    "metadata": {
+      "source": "data/raw/SentimentProjec45.pdf",
+      "paper_id": "SentimentProjec45",
+      "page": 5,
+      "page_number": 6,
+      "page_label": "6",
+      "total_pages": 6,
+      "parent_id": "parent_1477727c6f2452c3",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  }
+}

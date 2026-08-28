@@ -1,0 +1,78 @@
+message_id,conversation_id,timestamp,sender,message,agent_id,customer_id,channel,status
+M001,C001,2026-08-20 10:00:00,customer,"My payment was deducted, but the order was not created.",,CUS101,website,unresolved
+M002,C001,2026-08-20 10:01:00,agent,"I am sorry about the issue. Please share the transaction ID.",AG001,CUS101,website,unresolved
+M003,C001,2026-08-20 10:02:00,customer,"The transaction ID is TXN87654. I need the refund urgently.",,CUS101,website,unresolved
+M004,C001,2026-08-20 10:04:00,agent,"I have raised a refund request. It should be processed within five business days.",AG001,CUS101,website,unresolved
+M005,C002,2026-08-21 14:00:00,customer,"I received the wrong laptop charger.",,CUS102,email,resolved
+M006,C002,2026-08-21 14:02:00,agent,"Could you provide a photograph of the charger you received?",AG002,CUS102,email,resolved
+M007,C002,2026-08-21 14:05:00,customer,"I have uploaded the photograph.",,CUS102,email,resolved
+M008,C002,2026-08-21 14:07:00,agent,"A replacement has been approved and will arrive by Monday.",AG002,CUS102,email,resolved
+M009,C003,2026-08-22 09:15:00,customer,"How do I track my shipment?",,CUS103,chat,resolved
+M010,C003,2026-08-22 09:16:00,agent,"Please share your order ID so I can check.",AG003,CUS103,chat,resolved
+M011,C003,2026-08-22 09:17:00,customer,"It is ORD55443.",,CUS103,chat,resolved
+M012,C003,2026-08-22 09:18:00,agent,"Your package is out for delivery today.",AG003,CUS103,chat,resolved
+M013,C004,2026-08-22 11:30:00,customer,"My discount code is not applying at checkout.",,CUS104,website,unresolved
+M014,C004,2026-08-22 11:32:00,agent,"Which code are you trying to use?",AG001,CUS104,website,unresolved
+M015,C004,2026-08-22 11:33:00,customer,"I am using SUMMER20.",,CUS104,website,unresolved
+M016,C004,2026-08-22 11:35:00,agent,"That code expired yesterday. I can offer you a 10% alternative.",AG001,CUS104,website,unresolved
+M017,C005,2026-08-23 08:00:00,customer,"Can I change my delivery address?",,CUS105,phone,resolved
+M018,C005,2026-08-23 08:01:00,agent,"Let me check if the item has already shipped.",AG004,CUS105,phone,resolved
+M019,C005,2026-08-23 08:02:00,agent,"It has not shipped yet. Please provide the new address.",AG004,CUS105,phone,resolved
+M020,C005,2026-08-23 08:03:00,customer,"Deliver it to 452 Maple Street, Springfield.",,CUS105,phone,resolved
+M021,C005,2026-08-23 08:04:00,agent,"Address updated successfully.",AG004,CUS105,phone,resolved
+M022,C006,2026-08-23 16:20:00,customer,"The item I ordered is missing a screw.",,CUS106,email,unresolved
+M023,C006,2026-08-23 16:25:00,agent,"We apologize for the inconvenience. We can ship a hardware kit.",AG002,CUS106,email,unresolved
+M024,C006,2026-08-23 16:30:00,customer,"Yes please, send it to my registered address.",,CUS106,email,unresolved
+M025,C007,2026-08-24 10:10:00,customer,"How do I reset my account password?",,CUS107,chat,resolved
+M026,C007,2026-08-24 10:11:00,agent,"Click on 'Forgot Password' on the login screen to receive a reset link.",AG003,CUS107,chat,resolved
+M027,C007,2026-08-24 10:12:00,customer,"Got it, thanks!",,CUS107,chat,resolved
+M028,C008,2026-08-24 12:45:00,customer,"My subscription renewed automatically, but I wanted to cancel.",,CUS108,website,unresolved
+M029,C008,2026-08-24 12:47:00,agent,"I can process a refund for this recent charge if you wish to cancel now.",AG001,CUS108,website,unresolved
+M030,C008,2026-08-24 12:50:00,customer,"Yes, please process the refund and cancel my account.",,CUS108,website,unresolved
+M031,C009,2026-08-24 15:00:00,customer,"Is international shipping available?",,CUS109,chat,resolved
+M032,C009,2026-08-24 15:01:00,agent,"Yes, we ship to over 50 countries worldwide.",AG003,CUS109,chat,resolved
+M033,C009,2026-08-24 15:02:00,customer,"Great, thank you.",,CUS109,chat,resolved
+M034,C010,2026-08-25 09:30:00,customer,"My package arrived damaged.",,CUS110,email,unresolved
+M035,C010,2026-08-25 09:35:00,agent,"We are sorry to hear that. Could you attach pictures of the damage?",AG002,CUS110,email,unresolved
+M036,C010,2026-08-25 09:40:00,customer,"Here are the pictures attached.",,CUS110,email,unresolved
+M037,C011,2026-08-25 11:00:00,customer,"When will the blue shirt be back in stock?",,CUS111,chat,resolved
+M038,C011,2026-08-25 11:01:00,agent,"It is expected to restock by next Tuesday.",AG003,CUS111,chat,resolved
+M039,C011,2026-08-25 11:02:00,customer,"Thank you for the update.",,CUS111,chat,resolved
+M040,C012,2026-08-25 13:20:00,customer,"I want to return an item I bought last week.",,CUS112,website,resolved
+M041,C012,2026-08-25 13:22:00,agent,"You can generate a prepaid return label from your order history page.",AG001,CUS112,website,resolved
+M042,C012,2026-08-25 13:25:00,customer,"Found it, thanks for your help.",,CUS112,website,resolved
+M043,C013,2026-08-25 16:00:00,customer,"My account is locked after too many login attempts.",,CUS113,phone,resolved
+M044,C013,2026-08-25 16:02:00,agent,"I can unlock it for you right now. Please verify your email.",AG004,CUS113,phone,resolved
+M045,C013,2026-08-25 16:03:00,customer,"It is user113@example.com",,CUS113,phone,resolved
+M046,C013,2026-08-25 16:04:00,agent,"Your account has been unlocked. Try logging in again.",AG004,CUS113,phone,resolved
+M047,C014,2026-08-26 08:30:00,customer,"Why did my order get cancelled automatically?",,CUS114,email,unresolved
+M048,C014,2026-08-26 08:35:00,agent,"Let me check the system notes regarding your order.",AG002,CUS114,email,unresolved
+M049,C014,2026-08-26 08:40:00,agent,"It was cancelled due to a payment verification failure with your bank.",AG002,CUS114,email,unresolved
+M050,C015,2026-08-26 10:00:00,customer,"Do you offer student discounts?",,CUS115,chat,resolved
+M051,C015,2026-08-26 10:01:00,agent,"Yes, we offer 15% off for students via StudentBeans verification.",AG003,CUS115,chat,resolved
+M052,C015,2026-08-26 10:02:00,customer,"Awesome, checking it out now.",,CUS115,chat,resolved
+M053,C016,2026-08-26 12:10:00,customer,"I cannot update my billing address.",,CUS116,website,unresolved
+M054,C016,2026-08-26 12:12:00,agent,"Are you getting an error message when saving?",AG001,CUS116,website,unresolved
+M055,C016,2026-08-26 12:14:00,customer,"Yes, it says invalid postal code format.",,CUS116,website,unresolved
+M056,C016,2026-08-26 12:16:00,agent,"Make sure there are no spaces in the postal code field.",AG001,CUS116,website,unresolved
+M057,C017,2026-08-26 14:00:00,customer,"Where is my invoice?",,CUS117,email,resolved
+M058,C017,2026-08-26 14:02:00,agent,"I have emailed a PDF copy of your invoice to your registered address.",AG002,CUS117,email,resolved
+M059,C017,2026-08-26 14:03:00,customer,"Received, thank you.",,CUS117,email,resolved
+M060,C018,2026-08-26 16:50:00,customer,"Can I split my payment across two credit cards?",,CUS118,chat,resolved
+M061,C018,2026-08-26 16:51:00,agent,"Currently, our checkout system only supports one payment method per order.",AG003,CUS118,chat,resolved
+M062,C018,2026-08-26 16:52:00,customer,"Okay, I will use just one card then.",,CUS118,chat,resolved
+M063,C019,2026-08-27 09:00:00,customer,"My tracking number is not updating online.",,CUS119,website,unresolved
+M064,C019,2026-08-27 09:05:00,agent,"Carriers can take up to 24 hours to update tracking info after pickup.",AG001,CUS119,website,unresolved
+M065,C019,2026-08-27 09:10:00,customer,"I will wait until tomorrow then.",,CUS119,website,unresolved
+M066,C020,2026-08-27 10:30:00,customer,"Can I add an item to an existing order?",,CUS120,phone,resolved
+M067,C020,2026-08-27 10:32:00,agent,"Once an order is placed, items cannot be added. You can place a new order.",AG004,CUS120,phone,resolved
+M068,C020,2026-08-27 10:33:00,customer,"Got it, thanks.",,CUS120,phone,resolved
+M069,C021,2026-08-27 11:45:00,customer,"Do you ship internationally to Canada?",,CUS121,chat,resolved
+M070,C021,2026-08-27 11:46:00,agent,"Yes, we offer standard and express shipping to Canada.",AG003,CUS121,chat,resolved
+M071,C021,2026-08-27 11:47:00,customer,"Perfect.",,CUS121,chat,resolved
+M072,C022,2026-08-27 13:00:00,customer,"How do I delete my account permanently?",,CUS122,email,unresolved
+M073,C022,2026-08-27 13:05:00,agent,"I can initiate the account deletion process for you. Are you sure?",AG002,CUS122,email,unresolved
+M074,C022,2026-08-27 13:10:00,customer,"Yes, please proceed with deletion.",,CUS122,email,unresolved
+M075,C023,2026-08-27 14:20:00,customer,"What is your return window?",,CUS123,chat,resolved
+M076,C023,2026-08-27 14:21:00,agent,"We offer a 30-day return window from the date of delivery.",AG003,CUS123,chat,resolved
+M077,C023,2026-08-27 14:22:00,customer,"Thanks for the quick answer.",,CUS123,chat,resolved

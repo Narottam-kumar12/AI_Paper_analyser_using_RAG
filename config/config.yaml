@@ -1,12 +1,12 @@
 project:
-  name: "ai-customer-support-chat-analyzer"
+  name: "research-paper-analyzer"
   version: "1.0.0"
 
 models:
   generation:
     provider: "nvidia"
     model: "nvidia/nemotron-3-nano-30b-a3b"
-    temperature: 0.1
+    temperature: 0.0
     max_tokens: 2048
 
   embeddings:
@@ -20,8 +20,21 @@ models:
     top_n: 5
 
 chunking:
-  chunk_size: 800
-  chunk_overlap: 100
+  strategy: "parent_child"
+
+  parent:
+    chunk_size: 2000
+    chunk_overlap: 200
+
+  child:
+    chunk_size: 500
+    chunk_overlap: 75
+
+  separators:
+    - "\n\n"
+    - "\n"
+    - ". "
+    - " "
 
 retrieval:
   initial_top_k: 15
@@ -29,6 +42,7 @@ retrieval:
   score_threshold: 0.3
 
 paths:
-  raw_data: "data/raw"
-  processed_data: "data/processed"
-  vector_store: "storage/faiss"
+  raw_documents: "data/raw"
+  processed_documents: "data/processed"
+  faiss_index: "storage/faiss"
+  metadata: "storage/metadata"

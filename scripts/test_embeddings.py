@@ -13,7 +13,7 @@ if not api_key:
 
 
 embeddings = NVIDIAEmbeddings(
-    model="nvidia/nv-embedqa-e5-v5",
+    model="nvidia/nemotron-3-embed-1b",
     api_key=api_key,
 )
 
