@@ -5,10 +5,17 @@ from langchain_core.documents import Document
 
 
 class ParentDocumentStore:
-    def __init__(self, storage_path: str | Path) -> None:
+    def __init__(
+        self,
+        storage_path: str | Path,
+    ) -> None:
         self.storage_path = Path(storage_path)
+        self._parents: dict[str, Document] | None = None
 
-    def save(self, parents: dict[str, Document]) -> None:
+    def save(
+        self,
+        parents: dict[str, Document],
+    ) -> None:
         self.storage_path.parent.mkdir(
             parents=True,
             exist_ok=True,
@@ -33,7 +40,12 @@ class ParentDocumentStore:
                 ensure_ascii=False,
             )
 
+        self._parents = parents
+
     def load(self) -> dict[str, Document]:
+        if self._parents is not None:
+            return self._parents
+
         if not self.storage_path.exists():
             raise FileNotFoundError(
                 f"Parent store not found: {self.storage_path}"
@@ -45,7 +57,7 @@ class ParentDocumentStore:
         ) as file:
             serialized_parents = json.load(file)
 
-        return {
+        self._parents = {
             parent_id: Document(
                 page_content=data["page_content"],
                 metadata=data["metadata"],
@@ -53,7 +65,12 @@ class ParentDocumentStore:
             for parent_id, data in serialized_parents.items()
         }
 
-    def get(self, parent_id: str) -> Document | None:
+        return self._parents
+
+    def get(
+        self,
+        parent_id: str,
+    ) -> Document | None:
         parents = self.load()
         return parents.get(parent_id)
 

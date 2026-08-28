@@ -68,21 +68,24 @@ class ChildVectorStore:
         return self.vector_store
 
     def search(
-        self,
-        query: str,
-        top_k: int = 15,
-    ) -> list[Document]:
-        if self.vector_store is None:
-            self.load()
+      self,
+      query: str,
+      top_k: int = 25,
+      fetch_k: int = 60,
+      lambda_mult: float = 0.65,
+      ) -> list[Document]:
+      if self.vector_store is None:
+          self.load()
 
-        if self.vector_store is None:
-            raise RuntimeError("Unable to load FAISS index")
+      if self.vector_store is None:
+          raise RuntimeError("Unable to load FAISS index")
 
-        return self.vector_store.similarity_search(
-            query=query,
-            k=top_k,
-        )
-
+      return self.vector_store.max_marginal_relevance_search(
+          query=query,
+          k=top_k,
+          fetch_k=fetch_k,
+          lambda_mult=lambda_mult,
+       )
     @staticmethod
     def _validate_children(
         documents: list[Document],

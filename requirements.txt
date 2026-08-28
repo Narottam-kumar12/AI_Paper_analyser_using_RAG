@@ -17,3 +17,5 @@ torch
 plotly
 pytest
 langchain-text-splitters
+langchain-nvidia-ai-endpoints
+pypdf
