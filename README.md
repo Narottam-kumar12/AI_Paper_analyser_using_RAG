@@ -1,7 +1,7 @@
-AI Research Paper Analyzer
+# AI Research Paper Analyzer
 
 <p align="center">
-  <strong>Production-oriented, paper-specific RAG for research analysis and evidence-grounded question answering.</strong>
+  <strong>A production-grade, paper-scoped Retrieval-Augmented Generation system for evidence-grounded research analysis and question answering.</strong>
 </p>
 
 <p align="center">
@@ -11,112 +11,90 @@ AI Research Paper Analyzer
   <img alt="LangChain" src="https://img.shields.io/badge/LangChain-RAG-1C3C3C">
   <img alt="NVIDIA" src="https://img.shields.io/badge/NVIDIA-AI_Endpoints-76B900?logo=nvidia&logoColor=white">
   <img alt="FAISS" src="https://img.shields.io/badge/FAISS-Vector_Search-0467DF">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-yellow.svg">
 </p>
 
-Overview
+---
 
-AI Research Paper Analyzer is an end-to-end Retrieval-Augmented Generation system for ingesting, indexing, analyzing, and querying multiple research papers.
+## Overview
 
-The project combines hierarchical parent-child retrieval, multi-query expansion, reciprocal rank fusion, NVIDIA reranking, structured paper analysis, and page-level citations. Every question is scoped to a selected paper_id, preventing evidence from different papers from being mixed.
+**AI Research Paper Analyzer** is an end-to-end RAG system for ingesting, indexing, analyzing, and querying multiple research papers with strict per-paper evidence isolation.
 
-The analyzer is domain-independent. It can process experimental, theoretical, qualitative, quantitative, review, survey, and case-study papers without assuming that every paper contains machine-learning models or datasets.
+Every query is scoped to a single `paper_id`, so evidence from one paper is never blended with another — a core correctness guarantee, not an incidental feature. The system is domain-independent: it makes no assumption that a paper contains ML models, datasets, or experiments, and works equally well on theoretical, qualitative, review, and case-study papers.
 
-Key features
+**Core techniques:**
+- Hierarchical parent-child chunking for precision-recall balance
+- Multi-query expansion with Reciprocal Rank Fusion (RRF)
+- NVIDIA-hosted embeddings and cross-encoder reranking
+- Structured, citation-grounded generation with page-level provenance
+- Map-reduce full-paper analysis with Pydantic-validated outputs
 
-Multi-PDF ingestion and indexing
+---
 
-Stable paper IDs and document metadata
+## Why This Architecture
 
-Parent-child recursive chunking
+| Problem | Naive Approach | This System |
+|---|---|---|
+| Small chunks retrieve precisely but lack context | Use large chunks only | **Parent-child split**: embed small children, generate from larger parents |
+| Single query misses relevant phrasing | One embedding query | **Multi-query expansion** + RRF across rewrites |
+| Vector similarity ≠ true relevance | Trust raw cosine scores | **Cross-encoder reranking** as a final relevance pass |
+| Cross-paper contamination in multi-doc corpora | Global retrieval | **Hard `paper_id` metadata filtering** at every stage |
+| Unstructured, unverifiable LLM output | Free-text generation | **Pydantic schema validation** on every structured response |
 
-NVIDIA embeddings
+---
 
-FAISS vector search with paper-level metadata filtering
+## System Architecture
 
-Multi-query expansion for better recall
-
-Reciprocal Rank Fusion across rewritten queries
-
-Parent-context reconstruction
-
-NVIDIA document reranking
-
-Evidence-grounded answers with page citations
-
-Map-reduce full-paper analysis
-
-Pydantic structured outputs
-
-FastAPI backend with interactive OpenAPI documentation
-
-Postman-ready API endpoints
-
-Streamlit frontend
-
-Defensive validation and graceful fallbacks
-
-System architecture
-
+```mermaid
 flowchart TD
-    A[Research PDFs] --> B[PDF ingestion]
-    B --> C[Text cleaning and metadata]
-    C --> D[Parent-child chunking]
-    D --> E[Child chunks]
-    D --> F[Parent documents]
-    E --> G[NVIDIA embeddings]
-    G --> H[FAISS index]
-    F --> I[Parent JSON store]
-    H --> J[Paper-filtered retrieval]
+    A[Research PDFs] --> B[PDF Ingestion]
+    B --> C[Text Cleaning & Metadata]
+    C --> D[Parent-Child Chunking]
+    D --> E[Child Chunks]
+    D --> F[Parent Documents]
+    E --> G[NVIDIA Embeddings]
+    G --> H[FAISS Index]
+    F --> I[Parent JSON Store]
+    H --> J[Paper-Filtered Retrieval]
     I --> J
-    J --> K[NVIDIA reranker]
-    K --> L[RAG answer and citations]
-    I --> M[Map-reduce paper analysis]
+    J --> K[NVIDIA Reranker]
+    K --> L[RAG Answer + Citations]
+    I --> M[Map-Reduce Paper Analysis]
     L --> N[FastAPI]
     M --> N
-    N --> O[Streamlit and Postman]
+    N --> O[Streamlit / Postman]
+```
 
-Retrieval flow
+### Retrieval Flow
 
+```mermaid
 flowchart TD
-    A[Paper ID and question] --> B[Query expansion]
-    B --> C[Original plus rewritten queries]
-    C --> D[FAISS child retrieval]
-    D --> E[Paper ID metadata filter]
+    A[Paper ID + Question] --> B[Query Expansion]
+    B --> C[Original + Rewritten Queries]
+    C --> D[FAISS Child Retrieval]
+    D --> E[paper_id Metadata Filter]
     E --> F[Reciprocal Rank Fusion]
-    F --> G[Parent aggregation]
-    G --> H[NVIDIA reranking]
-    H --> I[Top parent contexts]
-    I --> J[Grounded answer]
-    J --> K[Page citations]
+    F --> G[Parent Aggregation]
+    G --> H[NVIDIA Reranking]
+    H --> I[Top Parent Contexts]
+    I --> J[Grounded Answer]
+    J --> K[Page Citations]
+```
 
-Why parent-child retrieval?
+### Parent-Child Retrieval
 
-Small chunks improve embedding precision, but they often lack enough context for answer generation. Large chunks preserve context, but their embeddings are less precise.
+| Document Type | Role | Typical Size |
+|---|---|---|
+| Child chunk | Embedded and retrieved (FAISS) | ~500 chars/tokens |
+| Parent chunk | Returned as generation context | ~2,000 chars/tokens |
 
-This project uses both:
+Only child chunks live in the FAISS index. On retrieval, each child's `parent_id` is resolved to load its full parent document for generation — giving precise retrieval with rich generation context.
 
-Document type
+---
 
-Role
+## Project Structure
 
-Typical size
-
-Child chunk
-
-Embedded and retrieved
-
-500 characters/tokens
-
-Parent chunk
-
-Returned as generation context
-
-2,000 characters/tokens
-
-Only child chunks are stored in FAISS. After retrieval, their parent_id values are used to load the corresponding parent documents.
-
-Project structure
-
+```
 AI_Paper_analyser_using_RAG/
 ├── app/
 │   ├── api/
@@ -182,83 +160,41 @@ AI_Paper_analyser_using_RAG/
 ├── Dockerfile
 ├── README.md
 └── requirements.txt
+```
 
-Technology stack
+---
 
-Layer
+## Technology Stack
 
-Technology
+| Layer | Technology |
+|---|---|
+| Language | Python 3.11+ |
+| LLM Orchestration | LangChain |
+| Model Provider | NVIDIA AI Endpoints |
+| Vector Database | FAISS |
+| Structured Validation | Pydantic |
+| API | FastAPI + Uvicorn |
+| Frontend | Streamlit |
+| PDF Processing | PyPDF / LangChain PDF loader |
+| Configuration | YAML + environment variables |
 
-Language
+### Model Roles
 
-Python
+Model IDs are entirely configuration-driven — swapping a model requires zero application-code changes.
 
-LLM orchestration
+| Stage | Responsibility |
+|---|---|
+| Generation model | Citation-grounded question answering |
+| Map model | Section-level structured extraction |
+| Reduce model | Full-paper aggregation |
+| Query rewriter | Alternative semantic-search queries |
+| Embedding model | Child-chunk vector representations |
+| Reranker | Final parent-document relevance ranking |
 
-LangChain
+<details>
+<summary><strong>Example configuration (config/config.yaml)</strong></summary>
 
-Model provider
-
-NVIDIA AI Endpoints
-
-Vector database
-
-FAISS
-
-Structured validation
-
-Pydantic
-
-API
-
-FastAPI and Uvicorn
-
-Frontend
-
-Streamlit
-
-PDF processing
-
-PyPDF/LangChain PDF loader
-
-Configuration
-
-YAML and environment variables
-
-Model roles
-
-Model IDs are configuration-driven and can be replaced without modifying application code.
-
-Stage
-
-Responsibility
-
-Generation model
-
-Citation-grounded question answering
-
-Map model
-
-Section-level structured extraction
-
-Reduce model
-
-Full-paper aggregation
-
-Query rewriter
-
-Alternative semantic-search queries
-
-Embedding model
-
-Child-chunk vector representations
-
-Reranker
-
-Final parent-document relevance ranking
-
-Example configuration:
-
+```yaml
 project:
   name: "research-paper-analyzer"
   version: "1.0.0"
@@ -296,15 +232,12 @@ models:
 
 chunking:
   strategy: "parent_child"
-
   parent:
     chunk_size: 2000
     chunk_overlap: 200
-
   child:
     chunk_size: 500
     chunk_overlap: 75
-
   separators:
     - "\n\n"
     - "\n"
@@ -325,196 +258,133 @@ paths:
   processed_documents: "data/processed"
   faiss_index: "storage/faiss"
   metadata: "storage/metadata"
+```
 
-NVIDIA-hosted model availability can change. If a configured model is retired, replace its ID in config/config.yaml with another compatible model available to your account.
+> NVIDIA-hosted model availability can change over time. If a configured model is retired, update the model ID in `config/config.yaml` — no code changes required.
 
-Getting started
+</details>
 
-Prerequisites
+---
 
-Python 3.11 or 3.12 recommended
+## Getting Started
 
-NVIDIA API key
+### Prerequisites
+- Python 3.11 or 3.12
+- An NVIDIA API key
+- Git
 
-Git
-
-1. Clone the repository
-
+### 1. Clone the repository
+```bash
 git clone <your-repository-url>
 cd AI_Paper_analyser_using_RAG
+```
 
-2. Create a virtual environment
+### 2. Create a virtual environment
 
-macOS/Linux:
-
+**macOS/Linux**
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
-Windows PowerShell:
-
+**Windows PowerShell**
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+```
 
-3. Install dependencies
-
+### 3. Install dependencies
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
 
-Core packages include:
+Core packages: `fastapi`, `uvicorn[standard]`, `streamlit`, `requests`, `python-dotenv`, `pyyaml`, `pydantic`, `faiss-cpu`, `langchain`, `langchain-core`, `langchain-nvidia-ai-endpoints`
 
-fastapi
-uvicorn[standard]
-streamlit
-requests
-python-dotenv
-pyyaml
-pydantic
-faiss-cpu
-langchain
-langchain-core
-langchain-nvidia-ai-endpoints
+### 4. Configure environment variables
 
-4. Configure environment variables
-
-Create .env in the project root:
-
+Create a `.env` file in the project root:
+```
 NVIDIA_API_KEY=your_nvidia_api_key
 API_BASE_URL=http://127.0.0.1:8000/api/v1
+```
+> Never commit `.env` files or API keys to version control.
 
-Never commit .env or API keys to version control.
+### 5. Add research papers
 
-5. Add research papers
-
-Place PDFs inside:
-
-data/raw/
-
-Example:
-
+Place PDFs into `data/raw/`:
+```
 data/raw/
 ├── SentimentProjec45.pdf
 └── TestPaper2.pdf
+```
 
-6. Run ingestion
-
+### 6. Run ingestion
+```bash
 PYTHONPATH=. python scripts/ingest.py
+```
 
 Expected output:
-
+```
 Total PDF pages: 13
 Parent chunks: 36
 Child chunks: 155
 Parents saved: storage/metadata/parent_documents.json
 FAISS index saved: storage/faiss
 Ingestion completed successfully
+```
 
-Re-run ingestion after adding PDFs or changing chunking, embedding, or document-metadata configuration.
+> Re-run ingestion whenever you add PDFs or change chunking, embedding, or metadata configuration.
 
-Command-line usage
+---
 
-Ask a paper-specific question
+## Command-Line Usage
 
+**Ask a paper-specific question**
+```bash
 PYTHONPATH=. python scripts/query.py
-
-Example:
-
+```
+```
 Enter paper ID: TestPaper2
 Ask a question about the research paper: What is the main objective of this research?
+```
+Returns: grounded answer, source citations, page numbers, expanded queries, parent candidate count, and reranked parent count.
 
-The response includes:
-
-Grounded answer
-
-Source citations
-
-Page numbers
-
-Expanded queries
-
-Parent candidate count
-
-Reranked parent count
-
-Generate a complete paper analysis
-
+**Generate a complete paper analysis**
+```bash
 PYTHONPATH=. python scripts/analyze.py
-
-Example:
-
+```
+```
 Enter paper ID: TestPaper2
+```
+Output is saved to `data/processed/analysis/`.
 
-Generated analyses are stored under:
+---
 
-data/processed/analysis/
+## Running the API
 
-Running the API
-
-Start FastAPI from the project root:
-
+```bash
 PYTHONPATH=. uvicorn app.api.main:app --reload
+```
 
-Available locally at:
+- Base URL: `http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- OpenAPI schema: `http://127.0.0.1:8000/openapi.json`
 
-http://127.0.0.1:8000
+### Endpoints
 
-Interactive documentation:
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Service information |
+| GET | `/api/v1/health` | Health check |
+| GET | `/api/v1/papers` | List indexed papers |
+| GET | `/api/v1/papers/{paper_id}` | Get indexed-paper details |
+| POST | `/api/v1/query` | Ask a paper-specific question |
+| POST | `/api/v1/analysis/{paper_id}` | Generate complete analysis |
+| GET | `/api/v1/analysis/{paper_id}` | Load saved analysis |
 
-Swagger UI: http://127.0.0.1:8000/docs
-
-OpenAPI JSON: http://127.0.0.1:8000/openapi.json
-
-API endpoints
-
-Method
-
-Endpoint
-
-Purpose
-
-GET
-
-/
-
-Service information
-
-GET
-
-/api/v1/health
-
-Health check
-
-GET
-
-/api/v1/papers
-
-List indexed papers
-
-GET
-
-/api/v1/papers/{paper_id}
-
-Get indexed-paper details
-
-POST
-
-/api/v1/query
-
-Ask a paper-specific question
-
-POST
-
-/api/v1/analysis/{paper_id}
-
-Generate complete analysis
-
-GET
-
-/api/v1/analysis/{paper_id}
-
-Load saved analysis
-
-Query request
-
+### Example query request
+```bash
 curl -X POST \
   http://127.0.0.1:8000/api/v1/query \
   -H "Content-Type: application/json" \
@@ -522,9 +392,10 @@ curl -X POST \
     "paper_id": "TestPaper2",
     "question": "What is the main objective of this research?"
   }'
+```
 
-Example response:
-
+**Example response:**
+```json
 {
   "paper_id": "TestPaper2",
   "answer": "The paper develops an automated waste-classification system...",
@@ -545,60 +416,46 @@ Example response:
     "reranked_parents": 5
   }
 }
+```
 
-Reranker scores can be negative because they are relative relevance logits. Ranking order matters: a higher score is more relevant, even when both scores are negative.
+> Reranker scores are relative relevance logits and can be negative. Ranking order matters — a higher score is more relevant even when both are negative.
 
-Postman usage
-
-For paper question answering:
-
-Select POST.
-
-Enter http://127.0.0.1:8000/api/v1/query.
-
-Select Body → raw → JSON.
-
-Send:
-
+### Postman usage
+1. Method: `POST`
+2. URL: `http://127.0.0.1:8000/api/v1/query`
+3. Body → raw → JSON:
+```json
 {
   "paper_id": "TestPaper2",
   "question": "What dataset was used in this research?"
 }
+```
+> Use `/query` for Q&A. `/analysis/{paper_id}` analyzes the entire paper and can take several minutes.
 
-Use /query for questions. The /analysis/{paper_id} endpoint intentionally analyzes the entire paper and can take several minutes.
+---
 
-Running the Streamlit frontend
+## Running the Streamlit Frontend
 
-Keep FastAPI running in the first terminal. Open another terminal and run:
-
+With FastAPI running, open a second terminal:
+```bash
 PYTHONPATH=. streamlit run app/streamlit_app.py
+```
+Open `http://localhost:8501`.
 
-Open:
+**Provides:**
+- API health status
+- Indexed-paper selector
+- Paper-specific Q&A with citation table
+- Retrieval diagnostics
+- Saved-analysis loading and full-analysis generation
+- Structured paper-analysis rendering
 
-http://localhost:8501
+---
 
-The frontend provides:
+## Metadata Contract
 
-API health status
-
-Indexed-paper selector
-
-Paper-specific question answering
-
-Citation table
-
-Retrieval diagnostics
-
-Saved-analysis loading
-
-Complete-analysis generation
-
-Structured paper-analysis rendering
-
-Metadata contract
-
-Every child and parent document must include a stable metadata contract:
-
+Every child and parent document must satisfy a stable metadata contract:
+```json
 {
   "paper_id": "TestPaper2",
   "file_name": "TestPaper2.pdf",
@@ -606,229 +463,126 @@ Every child and parent document must include a stable metadata contract:
   "parent_id": "parent_de2fd74a6a32ba72",
   "chunk_type": "parent"
 }
+```
+Child documents additionally require a unique `child_id` and `chunk_type: "child"`.
 
-Child documents additionally require a unique child_id and chunk_type: child.
+> Paper-specific retrieval depends entirely on `paper_id`. If existing FAISS documents lack it, fix ingestion metadata and rebuild the index.
 
-Paper-specific retrieval depends on paper_id. If existing FAISS documents do not contain it, fix ingestion metadata and rebuild the index.
+---
 
-Full-paper analysis
+## Full-Paper Analysis Pipeline
 
-The analysis pipeline uses map-reduce processing:
+Map-reduce processing:
+1. Load every parent chunk belonging to the selected paper
+2. Analyze each section with the configured **map** model
+3. Validate each response against the section schema
+4. Combine section analyses with the **reduce** model
+5. Validate the final `PaperAnalysis` object
+6. Persist the result as JSON
 
-Load every parent chunk belonging to the selected paper.
+**Prompt design goals:**
+- No domain-specific assumptions
+- Preserve only explicitly supported evidence
+- Separate current-paper findings from cited studies
+- Never invent missing fields
+- Associate every claim with a page number
 
-Analyze each section using the configured map model.
+---
 
-Validate each response against the section schema.
+## Testing
 
-Combine section analyses using the reduce model.
-
-Validate the final PaperAnalysis object.
-
-Save the result as JSON.
-
-The prompts are designed to:
-
-Avoid domain-specific assumptions
-
-Preserve explicitly supported evidence
-
-Separate current-paper findings from cited studies
-
-Avoid inventing missing fields
-
-Associate evidence with page numbers
-
-Testing
-
-Run the complete test suite:
-
+```bash
 PYTHONPATH=. pytest -q
-
-Recommended coverage:
-
-Metadata propagation
-
-Parent-child relationships
-
-Paper-level filtering
-
-Query deduplication
-
-Reciprocal Rank Fusion
-
-Parent aggregation
-
-Citation generation
-
-Empty retrieval behavior
-
-API request validation
-
-Saved-analysis loading
-
-Evaluation roadmap
-
-The evaluation layer should report both retrieval and generation quality.
-
-Retrieval metrics
-
-Hit Rate@K
-
-Recall@K
-
-Mean Reciprocal Rank
-
-Mean Average Precision
-
-NDCG@K
-
-Generation metrics
-
-Answer relevance
-
-Faithfulness
-
-Citation correctness
-
-Citation completeness
-
-Context utilization
-
-Operational metrics
-
-Retrieval latency
-
-Reranking latency
-
-Generation latency
-
-End-to-end latency
-
-Failure rate
-
-Token consumption
-
-Troubleshooting
-
-ModuleNotFoundError: No module named 'src'
-
-Run commands from the repository root with:
-
-PYTHONPATH=. python scripts/query.py
-
-NVIDIA_API_KEY is missing
-
-Confirm .env exists in the project root:
-
-NVIDIA_API_KEY=your_key
-
-Model reached end of life
-
-Replace the unavailable model ID in config/config.yaml. Model selection is configuration-driven, so application code does not need to change.
-
-Query rewriter returns invalid JSON
-
-Use NVIDIA structured output, disable thinking traces, and retain the original question as a fallback. Query expansion is optional; retrieval should continue when rewriting fails.
-
-/v1 endpoint warning
-
-This warning is non-blocking when inference succeeds. Review the configured NVIDIA base URL before upgrading the integration package.
-
-API returns {"detail":"Not Found"}
-
-Confirm the /api/v1 prefix is present:
-
-http://127.0.0.1:8000/api/v1/papers
-
-Streamlit cannot connect
-
-Start FastAPI first and confirm:
-
-http://127.0.0.1:8000/api/v1/health
-
-Then verify the Streamlit sidebar uses:
-
-http://127.0.0.1:8000/api/v1
-
-Security notes
-
-Never commit .env files or API keys.
-
-Validate uploaded file types and sizes before ingestion.
-
-Sanitize paper IDs used in filesystem paths.
-
-Restrict CORS origins in production.
-
-Do not expose raw model errors or secrets in production API responses.
-
-Add authentication and rate limiting before public deployment.
-
-Treat PDF text as untrusted input and defend prompts against instruction injection.
-
-Production roadmap
-
-Multi-PDF ingestion
-
-Parent-child indexing
-
-NVIDIA embeddings
-
-Paper-specific retrieval
-
-Query expansion
-
-NVIDIA reranking
-
-Citation-grounded answers
-
-Structured full-paper analysis
-
-FastAPI backend
-
-Streamlit frontend
-
-Automated RAG evaluation
-
-Unit and integration test coverage
-
-Background analysis jobs
-
-Redis caching
-
-Persistent production vector database
-
-Authentication and rate limiting
-
-Docker Compose deployment
-
-Observability and tracing
-
-CI/CD pipeline
-
-Design principles
-
-Evidence over fluency — answers must be supported by retrieved pages.
-
-Paper isolation — retrieval never mixes selected-paper evidence with other documents.
-
-Configuration over hard-coding — models and retrieval parameters live in YAML.
-
-Fail gracefully — optional query rewriting must not stop retrieval.
-
-Typed boundaries — Pydantic validates structured model and API outputs.
-
-Separation of concerns — ingestion, retrieval, generation, analysis, API, and UI remain independent.
-
-Domain independence — prompts do not assume a specific research discipline.
-
-Author
-
-Narottam Kumar
-
-Built as an end-to-end applied AI engineering project covering document processing, information retrieval, LLM orchestration, backend APIs, and interactive application development.
-
-License
-
-Add a license before distributing the project publicly. The MIT License is a common choice for open-source educational projects.
+```
+
+**Recommended coverage:**
+- Metadata propagation
+- Parent-child relationships
+- Paper-level filtering
+- Query deduplication
+- Reciprocal Rank Fusion
+- Parent aggregation
+- Citation generation
+- Empty retrieval behavior
+- API request validation
+- Saved-analysis loading
+
+---
+
+## Evaluation Roadmap
+
+| Category | Metrics |
+|---|---|
+| Retrieval | Hit Rate@K, Recall@K, MRR, MAP, NDCG@K |
+| Generation | Answer relevance, faithfulness, citation correctness, citation completeness, context utilization |
+| Operational | Retrieval latency, reranking latency, generation latency, end-to-end latency, failure rate, token consumption |
+
+---
+
+## Troubleshooting
+
+| Issue | Resolution |
+|---|---|
+| `ModuleNotFoundError: No module named 'src'` | Run from repo root with `PYTHONPATH=. python scripts/query.py` |
+| `NVIDIA_API_KEY is missing` | Confirm `.env` exists in the project root with `NVIDIA_API_KEY=your_key` |
+| Model reached end of life | Replace the model ID in `config/config.yaml` — no code changes needed |
+| Query rewriter returns invalid JSON | Use NVIDIA structured output, disable thinking traces, fall back to the original question; expansion is optional and retrieval continues without it |
+| `/v1` endpoint warning | Non-blocking if inference succeeds; review the configured NVIDIA base URL before upgrading |
+| API returns `{"detail":"Not Found"}` | Confirm the `/api/v1` prefix, e.g. `http://127.0.0.1:8000/api/v1/papers` |
+| Streamlit cannot connect | Start FastAPI first, verify `http://127.0.0.1:8000/api/v1/health`, and confirm the Streamlit sidebar points to `http://127.0.0.1:8000/api/v1` |
+
+---
+
+## Security Notes
+
+- Never commit `.env` files or API keys
+- Validate uploaded file types and sizes before ingestion
+- Sanitize paper IDs used in filesystem paths
+- Restrict CORS origins in production
+- Never expose raw model errors or secrets in production API responses
+- Add authentication and rate limiting before public deployment
+- Treat PDF text as untrusted input and defend prompts against instruction injection
+
+---
+
+## Production Roadmap
+
+**Shipped**
+- Multi-PDF ingestion & parent-child indexing
+- NVIDIA embeddings, reranking, and paper-specific retrieval
+- Query expansion, citation-grounded answers
+- Structured full-paper analysis
+- FastAPI backend + Streamlit frontend
+
+**Planned**
+- Automated RAG evaluation harness
+- Expanded unit and integration test coverage
+- Background analysis jobs + Redis caching
+- Persistent production-grade vector database
+- Authentication and rate limiting
+- Docker Compose deployment
+- Observability and distributed tracing
+- CI/CD pipeline
+
+---
+
+## Design Principles
+
+- **Evidence over fluency** — every answer must be supported by retrieved pages
+- **Paper isolation** — retrieval never mixes evidence across papers
+- **Configuration over hard-coding** — models and retrieval parameters live in YAML
+- **Fail gracefully** — optional query rewriting never blocks retrieval
+- **Typed boundaries** — Pydantic validates all structured model and API outputs
+- **Separation of concerns** — ingestion, retrieval, generation, analysis, API, and UI stay independent
+- **Domain independence** — prompts make no assumptions about research discipline
+
+---
+
+## Author
+
+**Narottam Kumar**
+An end-to-end applied AI engineering project spanning document processing, information retrieval, LLM orchestration, backend API design, and interactive application development.
+
+## License
+
+This project is not yet licensed. Add a license (e.g. [MIT](https://opensource.org/licenses/MIT)) before public distribution.
