@@ -253,5 +253,290 @@
       "chunk_type": "parent",
       "parent_index": 1
     }
+  },
+  "parent_69da26aa7affd234": {
+    "page_content": "Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 | www.e-jabt.org \n p-ISSN 2722-5372 | e-ISSN 2722-5380 \n    Journal of Applied Business  \n  and Technology \n \n   \n \nAutomated Waste Classification Using \nYOLOv11: A Deep Learning Approach for \nSustainable Recycling \n \nDewi Nasien a, M. Hasmil Adiya a*, Mochammad Farkhan b, Ummi Sri \nRahmadhanib, Azurah A. Samahc \n \naDepartment of Computer Science, Institut Bisnis dan Teknologi Pelita Indonesia , \nPekanbaru, Indonesia \nbDepartment of Electrical Engineering, Universitas Riau, Pekanbaru, Indonesia \ncFaculty of Computing, Universiti Teknologi Malaysia, Johor Bahru, Malaysia \n \nArticle History \nReceived  \n5 January 2025 \nReceived in revised form  \n25 January 2025 \nAccepted  \n26 January 2025 \nPublished Online  \n31 January 2025 \n \n*Corresponding author \nhasmil.adiya@lecturer.pelitaindonesia.ac.id \n \n \nAbstract  \nThe rapid increase in waste generation due to urbanization and population growth has necessitated more efficient waste \nmanagement solutions. Traditional waste sorting methods rely on manual labor, which is time -consuming, error-prone, and \ninefficient at large scales. This paper proposes an automated waste classification system using YOLOv11, the latest iteration  \nof the YOLO family, which is known for its high speed and accuracy in object detection. By leveraging a custom dataset \ncontaining 10,464 labeled waste images from various categories —such as biodegradable, plastic, metal, paper, and glass —\nthis study trains and evaluates a deep learning model capable of real -time waste identification and categorization. \nExperimental results demonstrate that YOLOv11 achieves high detection accuracy, with an overall classification accuracy of \n94% and a mean average precision (mAP) exceeding previous methods. The model effectively differentiates between various \nwaste types, though some misclassifications occur, particularly between visually similar materials like transparent plastic a nd",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 0,
+      "page_number": 1,
+      "page_label": "1",
+      "total_pages": 7,
+      "parent_id": "parent_69da26aa7affd234",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_493aec50527340a0": {
+    "page_content": "waste types, though some misclassifications occur, particularly between visually similar materials like transparent plastic a nd \nglass. Performance metrics, including precision and recall, indicate the robustness of the proposed system in real -world \napplications. This research highlights the potential of YOLOv11 for integration into smart waste management systems, such \nas automated sorting machines and AI -powered recycling bins, to enhance efficiency and reduce environmental impact. \nFuture work will focus on optimizing model performance by incorporating additional training data, applying advanced image \naugmentation techniques, and exploring hybrid approaches such as texture analysis and spectral imaging to improve \nclassification accuracy. The implementation of this technology is expected to streamline waste recycling processes, minimize \ncontamination in recyclable materials, and contribute to sustainable waste management practices. \n \nKeywords: Waste Classification; YOLOv11; Deep Learning; Object Detection; Recycling; Sustainable Waste Management  \nDOI: https://doi.org/10.35145/jabt.v6i1.205  \nSDGs: Sustainable Cities and Communities  (11); Responsible Consumption and Production  (12); Climate Action  (13); Life \nBelow Water (14); Life on Land (15) \n \n1.0 INTRODUCTION \n \nThe rapid increase in urbanization and population growth has escalated waste production, posing significant \nchallenges for effective waste manage ment and recycling processes (Sesay & Fang, 2025) . Traditional manual \nsorting methods are labor -intensive and error -prone, which has driven researc h toward automated solutions \n(Olawade et al., 2024 ). Recent advances in deep learning have revolutionized object detection, offering robust \ntools for re al-time classification tasks (Trigka & Dritsas , 2025 ). Among these, the YOLO (You Only Look Once) \nfamily of algorithms stands out due to its speed and accuracy, making it ideal for real -time applications such as",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 0,
+      "page_number": 1,
+      "page_label": "1",
+      "total_pages": 7,
+      "parent_id": "parent_493aec50527340a0",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_7e7750f8af1cd475": {
+    "page_content": "family of algorithms stands out due to its speed and accuracy, making it ideal for real -time applications such as \nautonomous vehicles, medical diagnostics, and surveillance systems. Its ability to balance speed and precision \nhas established YOLO as a leading algorithm in both research and practical implementations  (Ali & Zhang, 2024).  \nYOLOv11 introducing optimized architectures that enhance feature extraction, enabling detailed image \nanalysis for applications such as real -time object detection, instance se gmentation, and pose estimation \n(Khanam et al., 2025) . The YOLOv11 object detection method improves its performance through the \noptimization of a loss function that includes three main components: distributed focus loss, bounding box \nregression loss, and class probability loss. The optimization is performed by integrating these three components \nand applying optimization algorithms to improve the accuracy and efficiency of the model in object detection \ntasks (He et al., 2024).",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 0,
+      "page_number": 1,
+      "page_label": "1",
+      "total_pages": 7,
+      "parent_id": "parent_7e7750f8af1cd475",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_6dac81129a959d1f": {
+    "page_content": "69  Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 \nIn this work, we present an automated waste classification framework that leverages YOLOv11 to \naccurately identify and categorize various waste items from images. A custom dataset was compiled and \npreprocessed, and the model was trained following established guideline s for custom data adaptation . \nExperimental results confirm that the proposed method not only improves detection accuracy but also offers a \nviable solution for integrating automated waste classification into existing recycling systems.  \nThese advancements highlight the potential of deep learning -based object detection in addressing \ncritical environmental challenges, particularly in waste management and recycling. By integrating YOLOv11 into \nan automated waste classification framework, this study contributes to the development of efficient and \nscalable solutions that can enhance sorting accuracy and streamline recycling processes. The findings of this \nresearch demonstrate the feasibility of implementing AI -driven waste classification in real -world applications, \npaving the way for more sustainable and technologically advanced waste management systems.  \n \n2.0 LITERATURE REVIEW \n \nThe YOLOv11 model has undergone rapid development and is applied in various fields of object detection, \nranging from license plate recognition to waste management. One of the early applications of this model was in \nreal-time vehicle license plate detection and recognition, which showed improved accuracy in identifying \ncharacters compared to previous methods, as well as being able to work efficiently under various lighting \nconditions and image capture angles (Vempati, 2024). Another study showed the use of YOLOv11 for traffic sign \ndetection in Indonesia, where road conditions and sign diversity require robust and accurate mode ls to improve",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 7,
+      "parent_id": "parent_6dac81129a959d1f",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_35374c690edf19e8": {
+    "page_content": "detection in Indonesia, where road conditions and sign diversity require robust and accurate mode ls to improve \ndriving safety (Pradana et al., 2024) . In addition, YOLOv11 is also used in the field of ecology, specifically in bird \ndetection for the purposes of wildlife monitoring, flight safety, and ecological studies. With a more advanced \narchitecture, including a transformer-based backbone and an adaptive attention mechanism, the model achieves \nhigh precision in bird detection even in complex environmen ts and variable lighting (Elef et al., 2025). Not only in \nbird detection, YOLOv11 has also been applied in the fisheries sector to identify fish species caught by traditional \nboats (canoe). Another study explored the use of this model in improving the accuracy and efficiency of fish \nspecies identification as part of a more sustainable fisheries management effort. With a dataset of 2,000 images \nof various local fish species, YOLOv11 was able to achieve 94% detection accuracy, with 92% precision and 90% \nrecall. In addition to high accuracy, the study also highlighted the advantages of YOLOv11 in real -time image \nprocessing, allowing fishermen and fishery managers to make faster decisions r elated to the species caught  (Tall \net al., 2024). \nYOLOv11's ability to detect small objects is also utilized in quality inspection of the leather industry, \nwhere the model aims to improve quality control in the leather industry. Traditional inspection methods have \nlimited accuracy (70-85%), leading to significant material wastage. By using a controlled light chamber, this study \nachieved a detection accuracy of 93.5% for grubs defects and 91.8% for suckout defects on the flesh side, which \nis much higher compared to the grain side. The key findings show that flesh -side analysis can reveal defects that \nare more difficult to detect on the grain side, as well as improve metrics such as F1 -Score, Precision, and Recall.",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 7,
+      "parent_id": "parent_35374c690edf19e8",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_3118fab91b117ad3": {
+    "page_content": "are more difficult to detect on the grain side, as well as improve metrics such as F1 -Score, Precision, and Recall. \nThis research highlights the importance of addressing defects on the flesh side that are often overlooked, \nproviding a promising approach to optimize the utilization of leather in industrial applications, as well as \npotentially reducing waste and improving quality control in the production of leather goods (Banduka et al., \n2024). \nIn addition to applications in industry and ecology, YOLOv11 also plays an important role in the medical \nfield, especially in blood cell detection through microscopic images. In a study to classify different types of blood \ncells with a mean Average Precision (mAP) of 93.8%, which significantly improved the speed and accuracy of \nhematology analysi s (Sazak & Kotan, 2024) . Applications of YOLOv11 in the health sector also include fracture \ndetection in X -ray images, where the model achieved an mAP of 96.8% with Intersection over Union (IoU) of \n92.5%, far surpassing other models such as Faster R-CNN and SSD (Wei et al., 2025).  \nIn addition to its use in healthcare, YOLOv11 was also explored for detecting defects in solar panels, \nwhich showed improved performance over previous versions and other machine learning methods. In this study, \nthe YOLOv11 -X algorithm provided excellent results with a precision value of 89.7%, recall of 87.7%, mean \naverage precision (mAP) of 92.7%, and F1 score reaching 90%. This research uses three main types of datasets, \nnamely thermal images to detect hotspots, optical images to identify defects on the panel surface, as well as an \naugmented version of the thermal dataset to improve the accuracy of the model. The results show that \nYOLOv11-X is more efficient in detecting defects than traditional algorithms such as SVM and Faster R -CNN. The \nsuperiority of YOLOv11 in detecting defects makes it a highly suitable technology to be applied in real -time",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 7,
+      "parent_id": "parent_3118fab91b117ad3",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_92eb58f23fc5350d": {
+    "page_content": "superiority of YOLOv11 in detecting defects makes it a highly suitable technology to be applied in real -time \nmonitoring systems based on edge devices, which can reduce operational co sts and increase efficiency \n(Ghahremani et al., 2025) . The application of YOLOv11 in the healthcare sector shows that this model can be \nused for tasks that require high precision and fast analysis. \nIn the agricultural sector, research conducted by Sapkota et al. (2024) showed that the YOLOv11 model \nhas superior capabilities in detecting and counting the number of apples in a complex orchard environment. The \nstudy compared the performance of various YOLO object detection models, including YOLOv8, YOLOv9, \nYOLOv10, and YOLOv11, using a dataset consisting of 1,147 annotated apple images, obtained through \nsmartphone cameras and machine vision sensors. The results show that YOLO11n has the best accuracy in",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 1,
+      "page_number": 2,
+      "page_label": "2",
+      "total_pages": 7,
+      "parent_id": "parent_92eb58f23fc5350d",
+      "chunk_type": "parent",
+      "parent_index": 3
+    }
+  },
+  "parent_88f3c180b9be4a8f": {
+    "page_content": "70  Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 \ncounting apples. The application of YOLO technology in fruit detection not only contributes to the improvement \nof agricultural efficiency, but also proves its ability to handle objects of diverse shapes and sizes, including in the \ncontext of waste classification, which has non -uniform and complex characteristics. These findings further \nstrengthen the potential of YOLOv11 as a superior solution in various fields that require automatic and accurate \nobject detection and classification (Sapkota et al., 2024). \nIn the context of waste management, various studies have evaluated the performance of YOLO in \ndetecting and classifying waste to improve the efficiency of recycling systems. For example, research to explore \nthe application of YOLOv11 in waste segmentation at recycling facilities in Australia, showed that this model can \nimprove the accuracy of waste detection and classification compared to traditional methods. With datasets \ncovering various waste categories such as plastic, paper, and metal, the study found that artificial intelligence -\nbased automation can reduce reliance on manual labor and improve the efficien cy of the recycling process (Das \net al., 2024) . In addition, another study applied artificial intelligence to evaluate the physical stability of a mine \nwaste storage facility in Chile. Although these studies focused on environmental risk monitoring, the use of AI in \nwaste analysis shows great potential in improving the efficiency of industrial waste risk evaluation and \nmitigation. With the YOLOv11 -based approach, the analysis process becomes faster and more accurate, while \nreducing reliance on manual labor and minimizing the possibility of human error. In addition, this technology \noffers high scalability and flexibility in various environmental conditions, allowing the system to adapt to",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 2,
+      "page_number": 3,
+      "page_label": "3",
+      "total_pages": 7,
+      "parent_id": "parent_88f3c180b9be4a8f",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_5dfb290a01812566": {
+    "page_content": "offers high scalability and flexibility in various environmental conditions, allowing the system to adapt to \nchanging waste characteristics as well as dynamic industry needs (Hermosilla et al, 2025). \nFrom these studies, it can be seen that YOLOv11 has been applied in various fields that require fast and \naccurate object detection, including in the waste management sector. With advantages in inference speed and \nhigh accuracy, YOLOv11 has great potential to improve efficiency in automated waste classification and \nprocessing. The application of this technology in sustainable recycling can help reduce waste contamination as \nwell as improve the quality of recyclables, making it a promising solution for more efficient and environmentally -\nfriendly waste management.  \n \n3.0 METHODOLOGY \n \nThe methodological process used in this research can be understood by looking at Figure 1 below, which \nillustrates systematically the main stages carried out in data processing and model training for automatic waste \nclassification. \n \nFigure 1. Methodology \n \nFigure 1 shows the process flow used in this research to automatically classify waste using YOLOv11. \nThe first stage is Dataset Preparation, where waste images are collected and labeled according to categories \nsuch as biodegradable, plastic, paper, metal, and glass. Next, Data Preprocessing is performed to improve image \nquality, including resizing, normalizing colors, and adding image variations to make the model more accurate. \nData pre-processing is an important step to improve classification accuracy befo re it is used in machine learning  \n(Afrianty et al., 2022 ). In addition, pre -processing is also required to ensure the dataset is free from negative \nelements such as noise, missing values, inconsistent data and redundant data. This stage aims to clean the data \nfrom irrelevant information so as to improve the quality of the input used in the machine learning process",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 2,
+      "page_number": 3,
+      "page_label": "3",
+      "total_pages": 7,
+      "parent_id": "parent_5dfb290a01812566",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_956bb9564d90659e": {
+    "page_content": "from irrelevant information so as to improve the quality of the input used in the machine learning process  \n(Samah et al., 2020) . After that, the dataset is divided into Training Data (70%) and Validation Data (30%) to \nensure the model can learn and test well. In the Feature Extraction stage, YOLOv11 is used to recognize the \nunique patterns and characteristics of each type of waste. Feature extraction can be defined as the process of \nextracting the most representative information from raw data, aimi ng to minimize the variability of patterns \nwithin classes while increasing the variability of patterns between classes  (Mohamad et al., 2015 ). To this end, \nYOLOv11 extracts a set of features from the litter images that help distinguish one category from another more \naccurately. Finally, the feature extraction results are used in the Prediction stage, where the trained model",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 2,
+      "page_number": 3,
+      "page_label": "3",
+      "total_pages": 7,
+      "parent_id": "parent_956bb9564d90659e",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_d92c7714fd4fc7f4": {
+    "page_content": "71  Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 \ndetermines the waste categories more accurately, thus supporting more efficient and sustainable recycling \nefforts. \n \nData Set \nThe dataset used in this study consists of 10,464 data samples, which are divided into 7,324 train data, 2,098 \nvalidation data, and 1,042 test data. This dataset was obtained from the Roboflow Universe platform, which \nprovides a collection of waste classification data that has been systematically labeled. This data includes various \nwaste categories, such as biodegradable , plastic, p aper, metal, and glass. A llowing the model to learn to \ndistinguish between the types of waste more accurately. With a large amount of data and a balanced \ndistribution of datasets, the deep learning model used, YOLOv11, can be optimally trained to improve \nperformance in automatic classification of waste. \n \nYOLOv11 \nYOLOv11 is the latest version of the YOLO (You Only Look Once) family of algorithms designed for real -time \nobject detection w ith high speed and accuracy (Khanam & Hussain , 2024) . YOLO is one of the Convolutional \nNeural Network (CNN) -based object detection models known for its ability to detect objects in r eal-time with \nhigh accuracy (Alif, 2024). YOLOv11, as the latest version in this series, builds on the foundation introduced by \nYOLOv1. Introduced at the YOLO Vision 2024 (YV24) conference, YOLOv11 brings significant advancements in \nobject detection technology. With a more advanced architecture and a more optimized training method, this \nmodel offers improvements in terms of speed, efficiency, and accuracy in detecting various objects.  \nThe innovative design of YOLOv11 incorporates advanced feature extraction techniques, enabling the \ncapture of more nuanced details while maintaining a lean parameter count. One of the key improvements in \nYOLOv11 over its predecessor is the use of transformer -based feature extraction, which allows the model to",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 3,
+      "page_number": 4,
+      "page_label": "4",
+      "total_pages": 7,
+      "parent_id": "parent_d92c7714fd4fc7f4",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_de2fd74a6a32ba72": {
+    "page_content": "YOLOv11 over its predecessor is the use of transformer -based feature extraction, which allows the model to \ncapture more contextual information from the image. This results in improved accuracy across a wide range of \ncomputer vision (CV) tasks, from object detection to classification  (Khanam & Hussain , 2024) . In addition, \nYOLOv11 achieves a remarkable improvement in processing speed, which substantially enhances real -time \nperformance capabilities (He et al., 2024). \nIn addition, YOLOv11 uses adaptive anchor -free detection, which reduces the dependency on anchor \nbox selection and improves the detection capability  of objects of various sizes (Elef et al., 2025) . In this study, \nYOLOv11 is applied for automatic waste classification. The mode l is trained using a customized dataset that \nincludes various waste categories, such as plastic, paper, metal, and glass. Experiments were conducted to \nevaluate the performance of YOLOv11 in terms of detection accuracy, inference speed, and computational \nefficiency. The results obtained were compared with previous methods to assess the superiority of this approach \nin improving the effectiveness of automated waste sorting systems. \n \n4.0 RESULTS AND DISCUSSION \n \nThis research develops an automated system for classifying waste using the YOLOv11 model. This model is \ndesigned to recognize and differentiate various types of waste, such as glass, plastic, metal, paper, and \nbiodegradable materials, with the aim of supporting a more efficient and sustainable recycling process. The \ndeveloped system has been tested with various types of waste and shows good performance in detecting and \nclassifying objects in images.  \nThe model is able to recognize objects with high accuracy in most cases, but there are some challenges, \nespecially with objects that have visual similarities, such as clear plastic and glass or recycled paper and",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 3,
+      "page_number": 4,
+      "page_label": "4",
+      "total_pages": 7,
+      "parent_id": "parent_de2fd74a6a32ba72",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_6f66f8969f872998": {
+    "page_content": "especially with objects that have visual similarities, such as clear plastic and glass or recycled paper and \nbiodegradable materials. In addition, the model performance graph shows that during the training process, the \nerror rate (loss function) continues to decrease, indicating that the model is successfully learning and \nunderstanding the patterns from the waste data used. Evaluation using metrics such as precision, recall, and \nmean average precision (mAP) shows that the model can provide fairly reliable predictions, although there are \nstill some classification errors. The detection results of this study can be seen in Fig ure 2 below.",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 3,
+      "page_number": 4,
+      "page_label": "4",
+      "total_pages": 7,
+      "parent_id": "parent_6f66f8969f872998",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
+  },
+  "parent_1296a43a6a1076cf": {
+    "page_content": "72  Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 \n \nFigure 2. Detection Results   \n \nFigure 2, which shows how the YOLOv11 model successfully identified and labeled different types of \nwaste, including glass, plastic, metal, and biodegradable. From the figure, it can be observed that the model is \nable to recognize objects with a fairly high level of confidence, as indicated by the probability scores listed on the \nbounding box of each object. In addition, the model is able to distinguish objects with varying degrees of \ntransparency and color, especially in the glass and plastic categories. Then the graph of the performance \nevaluation results of the YOLOv11 model can be seen in Figure 3. \n \n \nFigure 3. YOLOv11 Model Graph \n \nFurthermore, Figure 3 presents the model performance evaluation graph based on loss and accuracy \nmetrics during the training process. This graph shows that the box loss, classification loss, and distribution focal \nloss (DFL) values decrease consistently as the number of epochs increases, indicating that the model is getting \nbetter trained. On the other hand, evaluation metrics such as precision, recall, and mean average precision \n(mAP) show an increasing trend, indicating that the model is increasingly accurate in detecting and classifying \nwaste objects in the test data. The results of the model performance from this research can be seen in Fig  4 \nbelow.",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 4,
+      "page_number": 5,
+      "page_label": "5",
+      "total_pages": 7,
+      "parent_id": "parent_1296a43a6a1076cf",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_e3adb891088ceb4e": {
+    "page_content": "73  Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 \n \nFigure 4. Confusion Matrix \n \nFigure 4 displays the confusion matrix which shows the number of correct and incorrect predictions in \neach waste category. From this matrix, it can be seen that the model achieved a final accuracy of 94%, with most \nof the predictions being in the correct category. However, there are still some misclassifications, especially in \ndistinguishing between glass and plastic . This errors are likely due to the visual similarity between categories, \nespecially in lighting and shooting angle. \nBased on the results obtained, the YOLOv11 model performed quite well in automatically detecting and \nclassifying waste. However, there are still some challenges in distinguishing waste types that have similar visual \ncharacteristics. Improvements can be made by increasing the amount of training data, performing image \naugmentation, or using additional methods such as texture analysis and color spectrum to increase the accuracy \nof the model. This system has great potential to be applied in smart recycling systems, such as automated bins \nor AI -based waste sorting systems, which can help improve efficiency in the recycling process and support \nenvironmental sustainability. \n \n5.0 CONCLUSION \n \nThis research has developed an automated system for waste classification using the YOLOv11 model.  This model \nis designed to recognize and differentiate various types of waste, including glass, plastic, metal, paper, and \norganic materials, to support a more efficient and sustainable recycling process.  The experimental results show \nthat YOLOv11 is capable of detecting and classifying waste with a high accuracy level, reaching 94%.  \nPerformance evaluation using metrics such as precision, recall, and mean average precision (mAP) \nshows quite reliable results, although there are still some classification errors, especially in distinguishing waste",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 5,
+      "page_number": 6,
+      "page_label": "6",
+      "total_pages": 7,
+      "parent_id": "parent_e3adb891088ceb4e",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_4ccdcb87b52d9dc9": {
+    "page_content": "shows quite reliable results, although there are still some classification errors, especially in distinguishing waste \nwith similar visual characteristics, such as transparent plastic and glass, as well as recycled paper and organic \nmaterials.  The analysis of the confusion matrix reveals that most predictions are accurate, but there is still \npotential for improvement in enhancing classification accuracy. \nSeveral challenges identified in this study can be addressed by increasing the amount of training data, \napplying image augmentation techniques, and using additional methods such as texture analysis and color \nspectrum to improve detection accuracy.  With its advantages in speed and inference accuracy, YOLOv11 has \ngreat potential to be applied in smart recycling systems, such as automatic trash bins or AI -based waste sorting \nsystems.  The implementation of this technology is expected to enhance the efficiency of the recycling process \nand contribute to environmental sustainability. \n \nReferences \n \nAfrianty, I., Nasien, D., & Haron, H. (2022). Performance Analysis of Support Vector Machine in Sex Classification \nof The Sacrum Bone in Forensic Anthropology. Jurnal Teknik Informatika, 15(1), 63-72. \nAli, M. L., & Zhang, Z. (2024). The YOLO framework: A comprehensive review of evolution, applications, and \nbenchmarks in object detection. Computers, 13(12), 336.",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 5,
+      "page_number": 6,
+      "page_label": "6",
+      "total_pages": 7,
+      "parent_id": "parent_4ccdcb87b52d9dc9",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_6fec3d8358790f20": {
+    "page_content": "74  Journal of Applied Business and Technology (JABT) 2025: 6(1), 68-74 \nAlif, M. A. R. (2024). Yolov11 for vehicle detection: Advancements, performance, and applications in intelligent \ntransportation systems. arXiv preprint arXiv:2410.22898. \nBanduka, N., Tomić, K., Živadinović, J., & Mladineo, M. (2024). Automated Dual -Side Leather Defect Detection \nand Classification Using YOLOv11: A Case Study in the Finished Leather Industry. Processes, 12(12), 2892.  \nDas, A., Sayma, J., Barman, A. N., & Hasan, K. A. (2024). Application of YOLOv11 Classification for Efficient Waste \nSegmentation in Australia’s Recycling Facilities. Situations, 7, 9. \nElef, T., Khestin, A., Ugur, D., Ai, X., Alhassan, T., Chen, Y., Issah, M., & Peiyu, Y. (2025). Bird Detection Using \nYolov11. \nGhahremani, A., Adams, S. D., Norton, M., Khoo, S. Y., & Kouzani, A. Z. (2025). Detecting Defects in Solar Panels \nUsing the YOLO v10 and v11 Algorithms. Electronics, 14(2), 344. \nHe, L., Zhou, Y., Liu, L., & Ma, J. (2024). Research and Application of YOLOv11 -Based Object Segmentation in \nIntelligent Recognition at Construction Sites. Buildings, 14(12), 3777. \nHe, Z., Wang, K., Fang, T., Su, L., Chen, R., & Fei, X. (2024). Comprehensive Performance Evaluation of YOLOv11, \nYOLOv10, YOLOv9, YOLOv8 and YOLOv5 on Object Detection of Power Equipment.  arXiv preprint \narXiv:2411.18871. \nHermosilla, G., Villavicencio, G., Cocca -Guardia, G., Aprigliano, V., Silva, M., Quezada, J. C., Breul, P., Vinicius \nMinatogawa, & Morales, J. (2025). Simplified Physical Stability Assessment of Chilean Mine Waste Storage \nFacilities Using GIS and AI: Application in the Antofagasta Region. IEEE Access, 13, 14453 –14470. \nhttps://doi.org/10.1109/access.2025.3530856 \nKhanam, R., & Hussain, M. (2024). Yolov11: An overview of the key architectural enhancements. arXiv preprint \narXiv:2410.17725. \nKhanam, R., Asg har, T., & Hussain, M. (2025 ). Comparative Performance Evaluation of YOLOv5, YOLOv8, and",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 6,
+      "page_number": 7,
+      "page_label": "7",
+      "total_pages": 7,
+      "parent_id": "parent_6fec3d8358790f20",
+      "chunk_type": "parent",
+      "parent_index": 0
+    }
+  },
+  "parent_1630fb2505c28980": {
+    "page_content": "arXiv:2410.17725. \nKhanam, R., Asg har, T., & Hussain, M. (2025 ). Comparative Performance Evaluation of YOLOv5, YOLOv8, and \nYOLOv11 for Solar Panel Defect Detection. In Solar (Vol. 5, No. 1, p. 6). MDPI. \nMohamad, M. A., Hassan, H., Nasien, D., & Haron, H. (2015). A review on feature extraction and feature \nselection for handwritten character recognition.  International Journal of Advanced Computer Science and \nApplications, 6(2). \nOlawade, D. B., Fapohunda, O., Wada, O. Z., Usman, S. O., Ige, A. O., Ajisafe, O., & Oladapo, B. I. (2024). Smart \nwaste management: A paradigm shift enabled by artificial intelligence. Waste Management Bulletin. \nPradana, A. I., Harsanto, H., & Wijiyanto, W. (2024). Deteksi Rambu Lalu Lintas Real -Time di Indonesia dengan \nPenerapan YOLOv11: Solusi Untuk Keamanan Berkendara. Jurnal Algoritma, 21(2), 145 -155. \nSamah, A. A., Nasien, D., Hashim, H., Sahar, J., Majid, H. A., Yusoff, Y., & Shah, Z. A. (2020, May). Application of \ndeep learning method in facilitating the detection of breast cancer. In  IOP Conference Series: Materials \nScience and Engineering (Vol. 864, No. 1, p. 012079). IOP Publishing. \nSapkota, R., Meng, Z., Churuvija, M., Du, X., Ma, Z., & Karkee, M. (2024). Comprehensive performance evaluation \nof yolo11, yolov10, yolov9 and yolov8 on detecting and counting fruitlet in complex orchard environments. \narXiv preprint arXiv:2407.12040. \nSazak, H., & Kotan, M. (2024). Automated Blood Cell Detection and Classification in Microscopic Images Using \nYOLOv11 and Optimized Weights. Diagnostics, 15(1), 22. \nSesay, R. E. V., & Fang, P. (2025). Circular Economy in Municipal Solid Waste Management: Innovations and \nChallenges for Urban Sustainability. Journal of Environmental Protection, 16(2), 35-65. \nTall, M. M., Ngom, I., Sadio, O., Diagne, I., Coulibaly, A., & Ndiaye, M. (2024). Detection of Fish Species Captured \nby Artisanal Canoes Using YOLOv11. In 2024 International Conference on Intelligent Computing and Next",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 6,
+      "page_number": 7,
+      "page_label": "7",
+      "total_pages": 7,
+      "parent_id": "parent_1630fb2505c28980",
+      "chunk_type": "parent",
+      "parent_index": 1
+    }
+  },
+  "parent_fccdedd7713d7a06": {
+    "page_content": "by Artisanal Canoes Using YOLOv11. In 2024 International Conference on Intelligent Computing and Next \nGeneration Networks (ICNGN) (pp. 1-5). IEEE. \nTrigka, M., & Dritsas, E. (2025). A Comprehensive Survey of Machine Learning Techniques and Models for Object \nDetection. Sensors, 25(1), 214. \nVempati, R. T. (2024). Real-time detection and recognition of license plate using YOLO11 object detection model. \nKansas State University. \nWei, W., Huang, Y., Zheng, J., Rao, Y., Wei, Y., Tan, X., & OuYang, H. (2025). YOLOv11 -based multi-task learning \nfor enhanced bone fracture detection and classification in X -ray images. Journal of Radiation Research and \nApplied Sciences, 18(1), 101309.",
+    "metadata": {
+      "source": "data/raw/TestPaper2.pdf",
+      "file_name": "TestPaper2.pdf",
+      "paper_id": "TestPaper2",
+      "page": 6,
+      "page_number": 7,
+      "page_label": "7",
+      "total_pages": 7,
+      "parent_id": "parent_fccdedd7713d7a06",
+      "chunk_type": "parent",
+      "parent_index": 2
+    }
   }
 }

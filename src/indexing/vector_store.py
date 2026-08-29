@@ -15,33 +15,24 @@ class ChildVectorStore:
         self.index_path = Path(index_path)
         self.vector_store: FAISS | None = None
 
-    def build(
+    def create(
         self,
-        child_documents: list[Document],
-    ) -> FAISS:
-        if not child_documents:
+        documents: list[Document],
+    ) -> None:
+        if not documents:
             raise ValueError(
-                "Cannot create FAISS index without child chunks"
+                "Cannot create FAISS index without documents"
             )
 
-        self._validate_children(child_documents)
-
-        print(
-            f"Creating embeddings for "
-            f"{len(child_documents)} child chunks..."
-        )
-
         self.vector_store = FAISS.from_documents(
-            documents=child_documents,
+            documents=documents,
             embedding=self.embeddings,
         )
-
-        return self.vector_store
 
     def save(self) -> None:
         if self.vector_store is None:
             raise ValueError(
-                "FAISS index has not been built or loaded"
+                "FAISS index has not been created"
             )
 
         self.index_path.mkdir(
@@ -53,7 +44,7 @@ class ChildVectorStore:
             str(self.index_path)
         )
 
-    def load(self) -> FAISS:
+    def load(self) -> None:
         if not self.index_path.exists():
             raise FileNotFoundError(
                 f"FAISS index not found: {self.index_path}"
@@ -65,45 +56,47 @@ class ChildVectorStore:
             allow_dangerous_deserialization=True,
         )
 
-        return self.vector_store
-
     def search(
-      self,
-      query: str,
-      top_k: int = 25,
-      fetch_k: int = 60,
-      lambda_mult: float = 0.65,
-      ) -> list[Document]:
-      if self.vector_store is None:
-          self.load()
+        self,
+        query: str,
+        top_k: int = 25,
+        fetch_k: int = 60,
+        lambda_mult: float = 0.65,
+        paper_id: str | None = None,
+    ) -> list[Document]:
+        if self.vector_store is None:
+            self.load()
 
-      if self.vector_store is None:
-          raise RuntimeError("Unable to load FAISS index")
+        query = " ".join(query.split())
 
-      return self.vector_store.max_marginal_relevance_search(
-          query=query,
-          k=top_k,
-          fetch_k=fetch_k,
-          lambda_mult=lambda_mult,
-       )
-    @staticmethod
-    def _validate_children(
-        documents: list[Document],
-    ) -> None:
-        for index, document in enumerate(documents):
-            metadata = document.metadata
+        if not query:
+            return []
 
-            if metadata.get("chunk_type") != "child":
-                raise ValueError(
-                    f"Document {index} is not a child chunk"
-                )
+        metadata_filter = None
 
-            if not metadata.get("child_id"):
-                raise ValueError(
-                    f"Document {index} has no child_id"
-                )
+        if paper_id:
+            metadata_filter = {
+                "paper_id": paper_id,
+            }
 
-            if not metadata.get("parent_id"):
-                raise ValueError(
-                    f"Document {index} has no parent_id"
-                )
+        documents = (
+            self.vector_store
+            .max_marginal_relevance_search(
+                query=query,
+                k=top_k,
+                fetch_k=max(fetch_k, top_k),
+                lambda_mult=lambda_mult,
+                filter=metadata_filter,
+            )
+        )
+
+        # Additional protection against mixed-paper retrieval.
+        if paper_id:
+            documents = [
+                document
+                for document in documents
+                if document.metadata.get("paper_id")
+                == paper_id
+            ]
+
+        return documents

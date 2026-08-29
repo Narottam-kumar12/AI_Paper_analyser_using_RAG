@@ -119,4 +119,27 @@ evidence explicitly describes a cross-validation procedure.
 38. In the executive summary, clearly state whether the paper conducts
 original experiments, proposes a methodology, reviews prior research,
 or combines these activities.
+
+39. Classify a paper as an original experimental study only when the
+authors explicitly describe their own dataset, experiment setup,
+implementation and results.
+
+40. A paper that reviews prior studies, summarizes reported results or
+describes a generalized approach must not be described as conducting
+all reported experiments itself.
+
+41. Results contained in literature-review tables must be attributed
+to reviewed or cited studies unless the paper explicitly identifies
+them as the authors' own results.
+
+42. Key findings must contain results, observations, comparisons or
+conclusions. Do not include procedural instructions, implementation
+steps or general capabilities as findings.
+
+43. Prefer specific topics over redundant broad variants. For example,
+do not return both "data preprocessing" and "pre-processing", or both
+"machine learning" and "machine learning models".
+
+44. Return at most 12 semantically unique topics. Treat differences in
+hyphenation, plurality and capitalization as duplicates
 """

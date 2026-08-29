@@ -1,0 +1,789 @@
+{
+  "paper_id": "TestPaper2",
+  "title": "Automated Waste Classification Using YOLOv11: A Deep Learning Approach for Sustainable Recycling",
+  "authors": [
+    "Dewi Nasien",
+    "M. Hasmil Adiya",
+    "Mochammad Farkhan",
+    "Ummi Sri Rahmadhanib",
+    "Azurah A. Samahc"
+  ],
+  "executive_summary": "The paper presents an original experimental study proposing an automated waste classification system using YOLOv11 for sustainable recycling. The authors trained and evaluated the model on a custom dataset of 10,464 labeled waste images, achieving 94% overall classification accuracy and high mean average precision. The system enables real-time categorization of recyclable materials such as glass, plastic, metal, paper, and organic waste, demonstrating effectiveness in improving recycling efficiency and reducing environmental impact. Limitations include misclassifications between visually similar materials like transparent plastic and glass, and future work focuses on enhancing dataset diversity, applying advanced augmentation techniques, and exploring hybrid methods such as texture and spectral analysis to improve robustness.",
+  "research_problem": "The need for accurate, real-time automated waste classification to improve recycling efficiency, reduce contamination in recyclable materials, and support sustainable waste management practices.",
+  "objectives": [
+    {
+      "statement": "To develop an automated waste classification system using YOLOv11 for real-time detection and categorization of waste materials.",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "To achieve high classification accuracy and mean average precision on a custom dataset of waste images.",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "To evaluate the effectiveness of YOLOv11 in distinguishing between various waste categories, including visually similar materials like plastic and glass.",
+      "pages": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "statement": "To demonstrate the potential of YOLOv11 for integration into smart waste management systems such as automated sorting machines and AI-powered recycling bins.",
+      "pages": [
+        1
+      ]
+    }
+  ],
+  "topics": [
+    "Waste Management",
+    "Deep Learning",
+    "Object Detection",
+    "YOLOv11",
+    "Recycling",
+    "Sustainability",
+    "Computer Vision",
+    "Environmental Technology",
+    "Waste Classification",
+    "Sustainable Waste Management",
+    "Real-Time Classification",
+    "Transfer Learning",
+    "Precision",
+    "Recall",
+    "Mean Average Precision (mAP)"
+  ],
+  "methodology": {
+    "research_design": "Experimental",
+    "datasets": [
+      {
+        "statement": "Custom dataset of 10,464 labeled waste images from Roboflow Universe",
+        "pages": [
+          1,
+          4
+        ]
+      },
+      {
+        "statement": "Various waste categories (plastic, paper, metal, glass, biodegradable, organic)",
+        "pages": [
+          1,
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "statement": "7,324 training samples, 2,098 validation samples, 1,042 test samples",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Customized waste dataset with plastic, paper, metal, and glass categories",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "1,147 annotated apple images from smartphone cameras and machine vision sensors",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "2,000 images of local fish species",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Indonesian road sign images",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Bird detection image set",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Leather defect image set",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Thermal images for hotspot detection",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Optical images of solar panel surfaces",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Augmented thermal dataset",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Microscopic blood cell images",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "X-ray fracture images",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Kansas State University X-ray images",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Australia’s recycling facilities waste datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Chilean mine waste storage GIS datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Solar panel defect datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Construction site object datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Power equipment datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Bird detection datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Finished leather defect datasets",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Vehicle detection datasets",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "preprocessing_steps": [
+      {
+        "statement": "Data cleaning to improve input quality",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Image preprocessing",
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "statement": "Data augmentation",
+        "pages": [
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "statement": "Splitting dataset into training and validation sets",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Feature extraction using YOLOv11",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "models_or_methods": [
+      {
+        "statement": "YOLOv11 object detection",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "statement": "Transfer learning",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "statement": "Transformer-based feature extraction",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Adaptive anchor-free detection",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Distributed focus loss",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "statement": "Bounding box regression loss",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "statement": "Class probability loss",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "statement": "Integration of loss components",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "statement": "Optimization algorithms",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "statement": "Multi-scale feature extraction",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Anchor-free detection",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Convolutional neural networks",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "YOLOv11-X variant",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "YOLOv11n variant",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "YOLOv5, YOLOv8, YOLOv11 comparative evaluation",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "AI-based waste segmentation",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Automated waste classification framework",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Custom data adaptation guidelines",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Machine learning model training",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "YOLOv11 feature extraction",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "YOLOv11 model",
+        "pages": [
+          4,
+          6
+        ]
+      },
+      {
+        "statement": "YOLOv11 for vehicle detection",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for defect detection in leather and solar panels",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for waste segmentation in recycling facilities",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for bird detection",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for solar panel defect detection",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for license plate recognition",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for bone fracture detection",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for multi-task learning",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for real-time object detection",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for X-ray image analysis",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "YOLOv11 for object segmentation in construction sites",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "evaluation_metrics": [
+      {
+        "statement": "Classification Accuracy",
+        "pages": [
+          1,
+          6
+        ]
+      },
+      {
+        "statement": "Mean Average Precision (mAP)",
+        "pages": [
+          1,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "statement": "Precision",
+        "pages": [
+          1,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "statement": "Recall",
+        "pages": [
+          1,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "statement": "F1 Score",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Intersection over Union (IoU)",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Box Loss",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "statement": "Classification Loss",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "statement": "Distribution Focal Loss (DFL)",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "statement": "Detection Accuracy",
+        "pages": [
+          2,
+          4
+        ]
+      },
+      {
+        "statement": "Inference Speed",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Computational Efficiency",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Accuracy of waste detection and classification",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Performance improvement over traditional methods",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Reduction in manual labor reliance",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Scalability and flexibility across environmental conditions",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Performance Indicators",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "statement": "Statistical Tests",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  "key_findings": [
+    {
+      "statement": "94% overall classification accuracy on custom waste dataset",
+      "pages": [
+        1,
+        6
+      ]
+    },
+    {
+      "statement": "High mean average precision (mAP) achieved",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "Effective real-time categorization of recyclable materials",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "Model distinguishes glass, plastic, metal, and biodegradable materials with high confidence",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Loss values (box loss, classification loss, DFL) decrease consistently with increasing epochs",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Precision, recall, and mAP show increasing trends during training",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Error rate decreases during training",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Model learns patterns from waste data and provides reliable predictions",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Some classification errors remain, particularly between visually similar materials",
+      "pages": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "statement": "Misclassifications occur between transparent plastic and glass",
+      "pages": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "statement": "YOLOv11 achieves 93.8% mAP in blood cell classification",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "YOLOv11 achieves 96.8% mAP with 92.5% IoU in fracture detection, surpassing Faster R-CNN and SSD",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "YOLOv11-X achieves 89.7% precision, 87.7% recall, 92.7% mAP, and 90% F1 score in solar panel defect detection",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "YOLOv11-X outperforms SVM and Faster R-CNN in defect detection efficiency",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "YOLO11n has the best accuracy in apple detection among YOLOv8, YOLOv9, YOLOv10, and YOLOv11 variants",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "94% detection accuracy on fish species identification",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "92% precision and 90% recall for fish detection",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "93.5% accuracy for grub defects on leather flesh side",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "91.8% accuracy for suckout defects on leather flesh side",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "Flesh-side defect analysis reveals more difficult-to-detect issues",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "YOLOv11 outperforms traditional inspection methods (70-85% accuracy) in leather defect detection",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "Real-time processing enables faster decision-making for fishermen and managers",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "YOLOv11 improves accuracy of waste detection and classification compared to traditional methods",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "AI-based automation reduces reliance on manual labor and enhances recycling efficiency",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "YOLOv11-based approach enables faster and more accurate analysis, reducing human error",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "High scalability and flexibility allow adaptation to various environmental conditions",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "YOLOv11 offers high scalability and flexibility in various environmental conditions",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "YOLOv11 provides high accuracy and fast inference speed",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "Application of YOLOv11 can improve efficiency in automated waste classification and processing",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "YOLOv11 can help reduce waste contamination and improve recyclable quality",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "statement": "Improved accuracy across object detection and classification tasks",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Enhanced processing speed for real-time performance",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Reduced dependency on anchor box selection",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Superior effectiveness in automated waste sorting systems",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "YOLOv11 improves detection accuracy and enables integration into recycling systems",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "Viable solution for integrating automated waste classification into existing recycling systems",
+      "pages": []
+    }
+  ],
+  "contributions": [],
+  "limitations": [],
+  "future_work": []
+}
