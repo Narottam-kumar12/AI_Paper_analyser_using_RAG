@@ -4,6 +4,14 @@ from src.rag.pipeline import ResearchPaperRAGPipeline
 def main() -> None:
     pipeline = ResearchPaperRAGPipeline()
 
+    paper_id = input(
+        "Enter paper ID: "
+    ).strip()
+
+    if not paper_id:
+        print("Paper ID cannot be empty.")
+        return
+
     question = input(
         "Ask a question about the research paper: "
     ).strip()
@@ -13,18 +21,29 @@ def main() -> None:
         return
 
     try:
-        response = pipeline.query(question)
+        response = pipeline.query(
+            question=question,
+            paper_id=paper_id,
+        )
 
     except Exception as error:
         print(f"\nPipeline failed: {error}")
         return
 
     print("\nANSWER\n")
-    print(response["answer"])
+    print(
+        response.get(
+            "answer",
+            "No answer was generated.",
+        )
+    )
 
     print("\nCITATIONS\n")
 
-    citations = response.get("citations", [])
+    citations = response.get(
+        "citations",
+        [],
+    )
 
     if not citations:
         print("No citations were used.")
@@ -54,7 +73,15 @@ def main() -> None:
 
     print("\nRETRIEVAL DETAILS\n")
 
-    retrieval = response.get("retrieval", {})
+    retrieval = response.get(
+        "retrieval",
+        {},
+    )
+
+    retrieved_paper_id = retrieval.get(
+        "paper_id",
+        paper_id,
+    )
 
     original_query = retrieval.get(
         "original_query",
@@ -81,7 +108,13 @@ def main() -> None:
         0,
     )
 
-    print(f"Original query: {original_query}")
+    print(
+        f"Paper ID: {retrieved_paper_id}"
+    )
+
+    print(
+        f"Original query: {original_query}"
+    )
 
     print("\nExpanded queries:")
 
@@ -93,11 +126,24 @@ def main() -> None:
             expanded_queries,
             start=1,
         ):
-            print(f"{index}. {expanded_query}")
+            print(
+                f"{index}. {expanded_query}"
+            )
 
-    print(f"\nQueries executed: {queries_executed}")
-    print(f"Parent candidates: {parent_candidates}")
-    print(f"Reranked parents: {reranked_parents}")
+    print(
+        f"\nQueries executed: "
+        f"{queries_executed}"
+    )
+
+    print(
+        f"Parent candidates: "
+        f"{parent_candidates}"
+    )
+
+    print(
+        f"Reranked parents: "
+        f"{reranked_parents}"
+    )
 
 
 if __name__ == "__main__":

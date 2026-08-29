@@ -1,7 +1,6 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from pydantic import BaseModel, Field
@@ -12,9 +11,11 @@ from src.utils.config_loader import load_config
 load_dotenv()
 
 
-class ExpandedQueries(BaseModel):
+class RewrittenQueries(BaseModel):
     queries: list[str] = Field(
-        description="Alternative research-paper search queries"
+        description=(
+            "Alternative standalone retrieval queries"
+        )
     )
 
 
@@ -30,19 +31,34 @@ class NVIDIAQueryRewriter:
                 "NVIDIA_API_KEY is missing from .env"
             )
 
-        self.number_of_queries = model_config[
-            "number_of_queries"
-        ]
-
-        self.parser = PydanticOutputParser(
-            pydantic_object=ExpandedQueries
+        self.number_of_queries = model_config.get(
+            "number_of_queries",
+            3,
         )
 
-        self.llm = ChatNVIDIA(
+        base_model = ChatNVIDIA(
             model=model_config["model"],
             api_key=api_key,
-            temperature=model_config["temperature"],
-            max_tokens=model_config["max_tokens"],
+            temperature=model_config.get(
+                "temperature",
+                0.1,
+            ),
+            max_completion_tokens=model_config.get(
+                "max_tokens",
+                400,
+            ),
+        )
+
+        # Prevent reasoning traces from contaminating output.
+        clean_model = base_model.with_thinking_mode(
+            enabled=False
+        )
+
+        # Native structured output avoids manual JSON parsing.
+        self.structured_model = (
+            clean_model.with_structured_output(
+                RewrittenQueries
+            )
         )
 
         self.prompt = ChatPromptTemplate.from_messages(
@@ -50,71 +66,93 @@ class NVIDIAQueryRewriter:
                 (
                     "system",
                     """
-You rewrite questions for research-paper retrieval.
-
-Generate alternative semantic-search queries that improve retrieval
-coverage.
+You generate alternative semantic-search queries for a
+research-paper retrieval system.
 
 Rules:
-1. Preserve the user's original intent.
-2. Do not answer the question.
-3. Do not assume which specific methods, results or authors appear.
-4. Do not invent facts or named algorithms absent from the question.
-5. Add useful academic synonyms such as method, model, classifier,
-   experiment, result or methodology only when relevant.
-6. Make every query understandable without conversation history.
-7. Return only the required structured output.
+1. Do not answer the user's question.
+2. Preserve the original meaning.
+3. Generate exactly {number_of_queries} alternatives.
+4. Make every query understandable without conversation context.
+5. Do not invent authors, datasets, results, methods, or facts.
+6. Use academic synonyms only when relevant.
+7. Keep every query concise and suitable for vector search.
+8. The research paper may belong to any academic domain.
 """,
                 ),
                 (
                     "human",
                     """
 Original question:
+
 {question}
 
-Generate exactly {number_of_queries} alternative retrieval queries.
-
-{format_instructions}
+Generate alternative retrieval queries.
 """,
                 ),
             ]
         )
 
-        self.chain = self.prompt | self.llm | self.parser
-
-    def rewrite(self, question: str) -> list[str]:
-        question = question.strip()
-
-        if not question:
-            raise ValueError("Question cannot be empty")
-
-        result = self.chain.invoke(
-            {
-                "question": question,
-                "number_of_queries": self.number_of_queries,
-                "format_instructions":
-                    self.parser.get_format_instructions(),
-            }
+        self.chain = (
+            self.prompt
+            | self.structured_model
         )
 
-        unique_queries = []
-        seen = {question.lower()}
+    def rewrite(
+        self,
+        question: str,
+    ) -> list[str]:
+        question = " ".join(
+            question.split()
+        ).strip()
 
-        for query in result.queries:
-            cleaned_query = " ".join(query.split())
+        if not question:
+            return []
 
-            if not cleaned_query:
+        try:
+            result = self.chain.invoke(
+                {
+                    "question": question,
+                    "number_of_queries":
+                        self.number_of_queries,
+                }
+            )
+
+        except Exception as error:
+            # Query expansion is optional. The RAG pipeline can
+            # still retrieve using the original question.
+            print(
+                "Query rewriting failed. "
+                "Using the original question only. "
+                f"Reason: {error}"
+            )
+            return []
+
+        cleaned_queries: list[str] = []
+        seen: set[str] = {
+            question.casefold()
+        }
+
+        for rewritten_query in result.queries:
+            cleaned = " ".join(
+                rewritten_query.split()
+            ).strip()
+
+            if not cleaned:
                 continue
 
-            normalized_query = cleaned_query.lower()
+            normalized = cleaned.casefold()
 
-            if normalized_query in seen:
+            if normalized in seen:
                 continue
 
-            seen.add(normalized_query)
-            unique_queries.append(cleaned_query)
+            seen.add(normalized)
+            cleaned_queries.append(cleaned)
 
-            if len(unique_queries) == self.number_of_queries:
+            if (
+                len(cleaned_queries)
+                >= self.number_of_queries
+            ):
                 break
 
-        return unique_queries
+        return cleaned_queries
