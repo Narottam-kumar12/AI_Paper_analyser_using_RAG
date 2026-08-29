@@ -1,0 +1,487 @@
+{
+  "paper_id": "SentimentProjec45",
+  "title": "Study of Twitter Sentiment Analysis using Machine Learning Algorithms on Python",
+  "authors": [
+    "Bhumika Gupta",
+    "Monika Negi",
+    "Kanika Vishwakarma",
+    "Goldi Rawat",
+    "Priyanka Badhani"
+  ],
+  "executive_summary": "The paper reviews existing research on Twitter sentiment analysis, proposes a generalized Python-based approach using machine learning algorithms, and evaluates multiple classifiers including Naïve Bayes, SVM, Neural Networks, Maximum Entropy, and ensemble methods. It investigates sentiment fluctuations over time using large events and multi-class classification, reporting high accuracy (85%-90%) for binary classification but decreased performance with increased classes. The study covers data collection via Twitter API and static sources, preprocessing steps like stop word removal, slang expansion, and TF-IDF feature extraction, and discusses applications in commerce, politics, and sports.",
+  "research_problem": "The paper addresses the challenges of Twitter sentiment analysis due to tweet brevity, informal language, slang, platform-specific features (hashtags, URLs, mentions), and user variability in expression, aiming to develop an effective machine learning-based approach for accurate sentiment classification.",
+  "objectives": [
+    {
+      "statement": "To review existing research on Twitter sentiment analysis and highlight challenges posed by tweet brevity and informal language.",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "To propose a generalized Python-based approach using machine learning algorithms for Twitter sentiment analysis.",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "To investigate sentiment fluctuations over time using a large event and explore multi-class classification of user sentiments.",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "To evaluate several classifiers and discuss their applications in commerce, politics, and sports.",
+      "pages": [
+        5
+      ]
+    }
+  ],
+  "topics": [
+    "Sentiment analysis",
+    "Machine learning",
+    "Natural language processing",
+    "Twitter",
+    "Python",
+    "Tweet classification",
+    "Lexicon-based approaches",
+    "Feature extraction",
+    "Data preprocessing",
+    "Dimensionality reduction",
+    "Unigram features",
+    "N-gram features",
+    "External lexicon",
+    "TF-IDF weighting",
+    "Trending topics"
+  ],
+  "methodology": {
+    "research_design": "Experimental and evaluative study combining literature review, methodology proposal, and empirical evaluation of machine learning classifiers for Twitter sentiment analysis.",
+    "datasets": [
+      {
+        "statement": "Twitter data collected via streaming APIs using Tweepy",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Static sentiment data collected from sources like Kaggle",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Collected dataset of tweets used for experimentation",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "preprocessing_steps": [
+      {
+        "statement": "Removal of retweets",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Normalization of case (lowercasing)",
+        "pages": [
+          2,
+          4
+        ]
+      },
+      {
+        "statement": "Elimination of stop words",
+        "pages": [
+          2,
+          4
+        ]
+      },
+      {
+        "statement": "Removal of URLs and usernames/handles",
+        "pages": [
+          2,
+          4
+        ]
+      },
+      {
+        "statement": "Removal of special characters and digits",
+        "pages": [
+          2,
+          4
+        ]
+      },
+      {
+        "statement": "Slang and abbreviation expansion",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Spelling correction",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Dictionary creation for unwanted words and punctuation",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Part-of-speech tagging",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Emoticon removal and filtering",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Repeated character filtering",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Hashtag removal",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "models_or_methods": [
+      {
+        "statement": "Bayesian logistic regression",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Naïve Bayes classifier",
+        "pages": [
+          3,
+          5
+        ]
+      },
+      {
+        "statement": "Support Vector Machine (SVM)",
+        "pages": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "statement": "Artificial Neural Network (Multi-Layer Perceptron)",
+        "pages": [
+          3,
+          5
+        ]
+      },
+      {
+        "statement": "Maximum Entropy classifier",
+        "pages": [
+          3,
+          5
+        ]
+      },
+      {
+        "statement": "Random Forest classifier",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "statement": "DAN2 classifier",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "statement": "Ensemble classifier using majority voting (combining Naïve Bayes, SVM, Maximum Entropy)",
+        "pages": [
+          3,
+          5
+        ]
+      },
+      {
+        "statement": "Bag-of-words model",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Lexicon-based sentiment scoring",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "TF-IDF feature extraction using Scikit-learn's TfidfVectorizer",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "statement": "Dynamic architecture adaptation in neural networks",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Case-based reasoning",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Feature-driven learning",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "statement": "Unigram and n-gram feature extraction",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "External lexicon utilization",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "TF-IDF weighting",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Affinity analysis",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Multi-class feature categorization",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "statement": "Time-based vector construction for trending topic detection",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "evaluation_metrics": [
+      {
+        "statement": "Accuracy",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  "key_findings": [
+    {
+      "statement": "Model accuracy is checked by classifying new data with the trained model",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Excessive manual labeling is avoided due to topic-based adaptive classification",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Correlating events with timestamps yields detailed sentiment fluctuations over time",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Accuracy decreases as number of classes increases",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Neural Network achieves 89.93% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Maximum Entropy achieves 90.0% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Ensemble classifier achieves 90.0% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Random Forest achieves 87.5% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "DAN2 achieves 86.06% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "SVM achieves 85.0% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Bayesian Logistic Regression achieves 74.84% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Naïve Bayes achieves 66.24% accuracy",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Efficiency of almost 85%-90%",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Analyzers don’t perform well when the number of classes are increased",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Not tested for accuracy on topics other than the one in consideration",
+      "pages": [
+        5
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "statement": "Proposes a generalized Python-based approach using machine learning algorithms for Twitter sentiment analysis",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "statement": "Investigates sentiment fluctuations over time using a large event and explores multi-class classification of user sentiments",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Evaluates and compares multiple classifiers (Naïve Bayes, SVM, Neural Networks, Maximum Entropy, Ensemble, Random Forest, DAN2, Bayesian Logistic Regression) for sentiment analysis on Twitter data",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Discusses applications of sentiment analysis in commerce, politics, and sports",
+      "pages": [
+        5
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "Limited tweet size",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "Use of slang",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "Twitter-specific features (hashtags, URLs, mentions)",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "User variety in expression",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "statement": "Slow tweet collection process",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Potential quality issues with static data",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "statement": "Lack of data diversity",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Application issues with slang used and short forms of words",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Performance issues with increased number of classes",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Lack of testing on topics beyond the considered one",
+      "pages": [
+        5
+      ]
+    }
+  ],
+  "future_work": [
+    {
+      "statement": "Development of sentiment analysis",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "statement": "Scope of development in future",
+      "pages": [
+        5
+      ]
+    }
+  ]
+}

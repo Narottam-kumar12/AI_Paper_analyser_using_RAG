@@ -3,7 +3,6 @@ from enum import Enum
 
 from pydantic import BaseModel, Field, field_validator
 
-
 class SenderType(str, Enum):
     CUSTOMER = "customer"
     AGENT = "agent"
@@ -61,3 +60,48 @@ class ConversationAnalysis(BaseModel):
     unresolved_issues: list[str]
     urgency: str
     resolution_status: str
+
+class ChunkAnalysis(BaseModel):
+    title: str | None = None
+    authors: list[str] = Field(default_factory=list)
+
+    overview: str
+    topics: list[str] = Field(default_factory=list)
+    methods: list[str] = Field(default_factory=list)
+    datasets: list[str] = Field(default_factory=list)
+    evaluation_metrics: list[str] = Field(default_factory=list)
+    findings: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    future_work: list[str] = Field(default_factory=list)
+class EvidenceItem(BaseModel):
+    statement: str
+    pages: list[int] = Field(default_factory=list)
+
+
+class MethodologyAnalysis(BaseModel):
+    research_design: str
+    datasets: list[EvidenceItem] = Field(default_factory=list)
+    preprocessing_steps: list[EvidenceItem] = Field(default_factory=list)
+    models_or_methods: list[EvidenceItem] = Field(default_factory=list)
+    evaluation_metrics: list[EvidenceItem] = Field(default_factory=list)
+
+
+class PaperAnalysis(BaseModel):
+    paper_id: str
+    title: str
+    authors: list[str] = Field(default_factory=list)
+
+    executive_summary: str
+    research_problem: str
+
+    objectives: list[EvidenceItem] = Field(default_factory=list)
+    topics: list[str] = Field(default_factory=list)
+
+    methodology: MethodologyAnalysis
+
+    key_findings: list[EvidenceItem] = Field(default_factory=list)
+    contributions: list[EvidenceItem] = Field(default_factory=list)
+    limitations: list[EvidenceItem] = Field(default_factory=list)
+    future_work: list[EvidenceItem] = Field(default_factory=list)
+
+
