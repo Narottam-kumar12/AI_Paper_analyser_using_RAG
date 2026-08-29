@@ -19,3 +19,7 @@ pytest
 langchain-text-splitters
 langchain-nvidia-ai-endpoints
 pypdf
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
