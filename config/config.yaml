@@ -5,22 +5,22 @@ project:
 models:
   generation:
     provider: "nvidia"
-    model: "nvidia/nemotron-3-nano-30b-a3b"
+    model: "nvidia/nemotron-3.5-lightning-30b-a3b"
     temperature: 0.0
     max_tokens: 2048
     
   analysis:
     map_provider: "nvidia"
-    map_model: "nvidia/nemotron-3-nano-30b-a3b"
-    reduce_provider: "google"
-    reduce_model: "nvidia/nemotron-3-super-120b-a12b"
+    map_model: "nvidia/nemotron-3.5-lightning-30b-a3b"
+    reduce_provider: "nvidia"
+    reduce_model: "nvidia/nemotron-3.5-lightning-30b-a3b"
     temperature: 0.1
     map_max_tokens: 1000
     reduce_max_tokens: 4096
     
   query_rewriter:
     provider: "nvidia"
-    model: "nvidia/nemotron-3-nano-30b-a3b"
+    model: "nvidia/nemotron-3.5-lightning-30b-a3b"
     temperature: 0.1
     max_tokens: 400
     number_of_queries: 3
@@ -28,7 +28,7 @@ models:
 
   embeddings:
     provider: "nvidia"
-    model: "nvidia/nemotron-3-embed-1b"
+    model: "nvidia/nemotron-3.5-embed-1b"
     dimensions: 2048
 
   reranker:
@@ -60,7 +60,7 @@ retrieval:
   lambda_mult: 0.65
   parent_top_k: 8
   final_top_k: 5
-  use_reranker: true
+  use_reranker: false
 
 paths:
   raw_documents: "data/raw"
