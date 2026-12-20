@@ -50,7 +50,12 @@ class ResearchPaperRAGPipeline:
             ),
         )
 
-        self.reranker = NVIDIAPaperReranker()
+        self.final_top_k = retrieval_config.get("final_top_k", 5)
+        self.reranker = (
+            NVIDIAPaperReranker()
+            if retrieval_config.get("use_reranker", False)
+            else None
+        )
         self.answer_generator = NVIDIAAnswerGenerator()
         self.query_rewriter = NVIDIAQueryRewriter()
 
@@ -136,19 +141,23 @@ class ResearchPaperRAGPipeline:
                 },
             }
 
-        # Always rerank using the original user question.
-        reranked_documents = self.reranker.rerank(
-            query=question,
-            documents=parent_documents,
-        )
+        # Use the optional NVIDIA reranker only when enabled.
+        # The default configuration keeps the RAG pipeline working
+        # without the deprecated hosted reranker endpoint.
+        if self.reranker is not None:
+            selected_documents = self.reranker.rerank(
+                query=question,
+                documents=parent_documents,
+            )
+        else:
+            # ParentChildRetriever already returns parents in RRF rank order.
+            selected_documents = parent_documents[:self.final_top_k]
 
-        # Ensure reranker output also contains only the
-        # selected paper.
+        # Keep evidence scoped to the requested paper.
         reranked_documents = [
             document
-            for document in reranked_documents
-            if document.metadata.get("paper_id")
-            == paper_id
+            for document in selected_documents
+            if document.metadata.get("paper_id") == paper_id
         ]
 
         if not reranked_documents:

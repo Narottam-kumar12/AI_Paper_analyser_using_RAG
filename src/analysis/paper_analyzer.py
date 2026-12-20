@@ -4,12 +4,10 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from langchain.rate_limiters import InMemoryRateLimiter
 from langchain_core.documents import Document
 from langchain_core.exceptions import OutputParserException
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
 
 from src.analysis.prompts import (
@@ -24,13 +22,6 @@ from src.utils.config_loader import load_config
 load_dotenv()
 
 
-# Applied only to Gemini calls.
-gemini_rate_limiter = InMemoryRateLimiter(
-    requests_per_second=0.07,
-    check_every_n_seconds=0.5,
-    max_bucket_size=1,
-)
-
 
 class ResearchPaperAnalyzer:
     def __init__(self) -> None:
@@ -38,16 +29,9 @@ class ResearchPaperAnalyzer:
         analysis_config = config["models"]["analysis"]
 
         nvidia_api_key = os.getenv("NVIDIA_API_KEY")
-        google_api_key = os.getenv("GOOGLE_API_KEY")
-
         if not nvidia_api_key:
             raise ValueError(
                 "NVIDIA_API_KEY is missing from the .env file"
-            )
-
-        if not google_api_key:
-            raise ValueError(
-                "GOOGLE_API_KEY is missing from the .env file"
             )
 
         parent_store_path = (
@@ -92,26 +76,21 @@ class ResearchPaperAnalyzer:
         )
 
         # ---------------------------------------------------------
-        # REDUCE MODEL: GEMINI
+        # REDUCE MODEL: NVIDIA
         # Used for fallback and final paper aggregation.
         # ---------------------------------------------------------
         nvidia_reduce_model = ChatNVIDIA(
             model=analysis_config["reduce_model"],
             api_key=nvidia_api_key,
-            temperature=analysis_config.get(
-               "temperature",
-                 0.1,
-             ),
-           max_completion_tokens=analysis_config.get(
-            "reduce_max_tokens",
-             4096,
-          ),
-         )
-
-        self.reduce_llm = (
-           nvidia_reduce_model.with_thinking_mode(
-            enabled=False
+            temperature=analysis_config.get("temperature", 0.1),
+            max_completion_tokens=analysis_config.get(
+                "reduce_max_tokens",
+                4096,
+            ),
         )
+
+        self.reduce_llm = nvidia_reduce_model.with_thinking_mode(
+            enabled=False
         )
 
         self.chunk_prompt = (
@@ -180,14 +159,14 @@ Do not provide explanations or Markdown code blocks.
             | self.chunk_parser
         )
 
-        # Gemini fallback if NVIDIA returns invalid JSON.
+        # NVIDIA fallback if the primary NVIDIA response is invalid.
         self.fallback_chunk_chain = (
             self.chunk_prompt
             | self.reduce_llm
             | self.chunk_parser
         )
 
-        # Gemini final paper-level aggregation.
+        # NVIDIA final paper-level aggregation.
         self.final_chain = (
             self.final_prompt
             | self.reduce_llm
@@ -259,7 +238,7 @@ Do not provide explanations or Markdown code blocks.
             )
 
         print(
-            "Combining all section analyses using Gemini..."
+            "Combining all section analyses using NVIDIA..."
         )
 
         final_input = {
@@ -282,7 +261,7 @@ Do not provide explanations or Markdown code blocks.
 
         except OutputParserException as error:
             raise ValueError(
-                "The final Gemini model returned invalid JSON. "
+                "The final NVIDIA reduce model returned invalid JSON. "
                 "Ensure reduce_max_tokens is at least 4096 "
                 "and check FINAL_ANALYSIS_PROMPT."
             ) from error
@@ -313,11 +292,11 @@ Do not provide explanations or Markdown code blocks.
         except OutputParserException:
             print(
                 f"Section {section_number}: NVIDIA returned "
-                "invalid JSON. Retrying with Gemini..."
+                "invalid JSON. Retrying with the NVIDIA reduce model..."
             )
 
         try:
-            # Gemini is used only when NVIDIA JSON parsing fails.
+            # The NVIDIA reduce model is used when the map response fails JSON parsing.
             return self.fallback_chunk_chain.invoke(
                 chunk_input
             )
